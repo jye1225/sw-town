@@ -173,6 +173,11 @@
   right: 26px;
 }
 
+.profile-edit-btn,
+.mypage-link {
+  font-size: 14px;
+}
+
 .profile-summary__body {
   padding-right: 80px;
 }

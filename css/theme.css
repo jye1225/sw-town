@@ -177,16 +177,9 @@
 .dark-mode .notice-preview {
   border-color: var(--color-text);
 }
-.dark-mode .weather-box {
-  background-image: linear-gradient(var(--color-surface), var(--color-olive-light));
-}
-.dark-mode .weather__stats li {
-  background-color: rgba(255, 255, 255, 0.08);
-}
 .dark-mode .weather__desc,
 .dark-mode .weather__range,
 .dark-mode .weather__hour,
-.dark-mode .weather__stats span,
 .dark-mode .weather__error,
 .dark-mode .notice-preview__date {
   color: var(--color-muted);
