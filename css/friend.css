@@ -386,9 +386,9 @@ body:has(#with-spring:target) .state-skip[href="#with-spring"] {
   color: var(--color-brand);
 }
 
-.circle-btn.yes:disabled {
+.circle-btn.yes[aria-pressed="true"] {
   background: var(--color-active);
-  cursor: default;
+  color: var(--color-olive);
 }
 
 .timetable-editor {
