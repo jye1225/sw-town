@@ -48,7 +48,6 @@
           <a class="tab" href="friends.html">내 친구 목록</a>
         </nav>
 
-        <p id="friend-message" class="friend-message" role="status"></p>
 
         <div class="discovery">
           <fieldset class="recommendations">
@@ -224,7 +223,7 @@
 
     <script>
       const hearts = document.querySelectorAll("button.circle-btn.yes");
-      const message = document.getElementById("friend-message");
+     
       const key = "sm-town-friends";
 
       function getFriends() {
@@ -250,12 +249,12 @@
           friends.push(button.id);
           localStorage.setItem(key, JSON.stringify(friends));
           updateHeart(button, true);
-          message.innerText = button.value + "님을 친구 목록에 추가했어요.";
+          
         } else {
           friends.splice(index, 1);
           localStorage.setItem(key, JSON.stringify(friends));
           updateHeart(button, false);
-          message.innerText = button.value + "님을 친구 목록에서 뺐어요.";
+          
         }
       }
 
