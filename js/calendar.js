@@ -1,20 +1,25 @@
-// ------- 해인 작업 부분 -------
-// 만남 기록 캘린더: Date 객체로 달력을 만들고, 날짜를 누르면 그날의 기록을 보여 줍니다.
+/* ------- 해인 작업 부분 ------- */
+/* 만남 기록 캘린더 */
 
 const monthTitle = document.getElementById("month-title");
 const calendarDays = document.getElementById("calendar-days");
 const recordDetail = document.getElementById("record-detail");
 const friendFilter = document.getElementById("friend-filter");
 const weekNames = ["일", "월", "화", "수", "목", "금", "토"];
-const emptyMessage = "<p>사진이 있는 날짜를 선택하면 기록이 열려요.</p>";
 
 const today = new Date();
 let year = today.getFullYear();
-let month = today.getMonth() + 1; // 1월 ~ 12월
+let month = today.getMonth() + 1;
 let allRecords = [];
-let selectedDate = 0; // 선택한 날짜 숫자 (예: 20261015), 없으면 0
+let selectedDate = 0;
 
-// 기록을 저장하고 돌아오면 그 날짜가 있는 달을 엽니다.
+/* 날짜 안 골랐을 때는 숨김 */
+function hideDetail() {
+  recordDetail.innerHTML = "";
+  recordDetail.style.display = "none";
+}
+hideDetail();
+
 const showDate = localStorage.getItem("showDate");
 localStorage.removeItem("showDate");
 if (showDate) {
@@ -33,8 +38,7 @@ loadRecords((records) => {
   }
 });
 
-// 원하는 연, 월, 일로 Date 객체를 만듭니다. (10주 Date의 set 메소드)
-// 날짜를 1일로 먼저 바꿔 두어야 월을 바꿀 때 날짜가 넘치지 않습니다.
+
 function makeDate(y, m, d) {
   const date = new Date();
   date.setDate(1);
@@ -44,7 +48,6 @@ function makeDate(y, m, d) {
   return date;
 }
 
-// 이번 달의 마지막 날짜: 28일부터 31일까지 날짜를 넣어 보고, 같은 달인 날까지만 셉니다.
 function getLastDate() {
   let last = 28;
   for (let d = 29; d <= 31; d++) {
@@ -55,7 +58,6 @@ function getLastDate() {
   return last;
 }
 
-// 친구 필터에 맞는 기록만 돌려줍니다.
 function getVisibleRecords() {
   const friend = friendFilter.value;
   if (friend === "전체") {
@@ -70,14 +72,12 @@ function getRecordsOfDate(dateNumber) {
   );
 }
 
-// 지금 보고 있는 달의 기록만 돌려줍니다. 예: 2026년 10월 → 202610
 function getRecordsOfMonth() {
   return getVisibleRecords().filter(
     (record) => Math.floor(toDateNumber(record.date) / 100) === year * 100 + month
   );
 }
 
-// 기록에 나오는 친구 이름으로 필터 목록을 만듭니다.
 function fillFriendOptions() {
   const names = [];
   for (const record of allRecords) {
@@ -96,7 +96,6 @@ function fillFriendOptions() {
   }
 }
 
-// 1. 달력 그리기
 function showMonth() {
   monthTitle.innerText = year + "." + twoDigits(month);
 
@@ -104,7 +103,6 @@ function showMonth() {
   const lastDate = getLastDate(); // 이번 달 마지막 날짜
   let html = "";
 
-  // 1일 앞의 빈칸
   for (let i = 0; i < firstDay; i++) {
     html += '<li class="day day--empty"></li>';
   }
@@ -142,7 +140,6 @@ function showMonth() {
 
   calendarDays.innerHTML = html;
 
-  // 새로 만든 날짜 버튼마다 클릭 이벤트를 연결합니다.
   const dayButtons = document.querySelectorAll(".day__link");
   for (const button of dayButtons) {
     button.addEventListener("click", () => {
@@ -152,14 +149,13 @@ function showMonth() {
 
   showSummary();
 
-  // 선택한 날짜가 이번 달이 아니면 상세 기록을 비웁니다.
   if (Math.floor(selectedDate / 100) !== year * 100 + month) {
     selectedDate = 0;
-    recordDetail.innerHTML = emptyMessage;
+    hideDetail();
   }
 }
 
-// 2. 이번 달 요약: 만난 날 수, 가장 많이 만난 친구, 자주 간 장소
+/* 이번 달 요약 */
 function showSummary() {
   const monthRecords = getRecordsOfMonth();
   const dates = [];
@@ -181,7 +177,6 @@ function showSummary() {
   document.getElementById("summary-place").innerText = getMostCommon(places);
 }
 
-// 배열에서 가장 많이 나온 값을 찾습니다. 비어 있으면 "-"
 function getMostCommon(list) {
   const counts = {};
   let best = "-";
@@ -202,10 +197,10 @@ function getMostCommon(list) {
   return best;
 }
 
-// 3. 날짜를 선택하면 아래에 그날의 기록을 보여 줍니다.
+/* 날짜 선택 > 기록 보여주기 */
 function selectDate(dateNumber) {
   selectedDate = dateNumber;
-  showMonth(); // 선택 테두리를 다시 그립니다.
+  showMonth();
 
   const records = getRecordsOfDate(dateNumber);
   const day = dateNumber % 100;
@@ -218,7 +213,7 @@ function selectDate(dateNumber) {
         <img class="record__photo" src="${record.photo}" alt="${record.title} 사진" />
         <div class="record__body">
           <h4 class="record__title">${record.title}</h4>
-          <p class="record__meta">${toDotDate(dateNumber)} · ${record.place}</p>
+          <p class="record__meta">${getMetaText(record, dateNumber)}</p>
           <p class="record__friend">함께한 친구 · ${record.friends.join(", ")}</p>
           <p class="record__memo">${record.memo}</p>
           ${getRecordButtons(record)}
@@ -226,8 +221,9 @@ function selectDate(dateNumber) {
       </article>`;
   }
   recordDetail.innerHTML = html;
+  recordDetail.style.display = "block";
 
-  // 수정 링크: 어떤 기록을 고칠지 저장한 뒤 링크대로 작성 페이지로 이동합니다.
+  /* 수정 */
   const editLinks = document.querySelectorAll(".record__edit");
   for (const link of editLinks) {
     link.addEventListener("click", () => {
@@ -243,7 +239,18 @@ function selectDate(dateNumber) {
   }
 }
 
-// 내가 쓴 기록(mine이 true)에만 수정, 삭제 버튼을 붙입니다.
+function getMetaText(record, dateNumber) {
+  let text = toDotDate(dateNumber);
+  if (record.time) {
+    text += " " + record.time;
+  }
+  text += " · ";
+  if (record.placeType) {
+    text += record.placeType + " · ";
+  }
+  return text + record.place;
+}
+
 function getRecordButtons(record) {
   if (!record.mine) {
     return "";
@@ -269,11 +276,10 @@ function deleteRecord(id) {
   } else {
     selectedDate = 0;
     showMonth();
-    recordDetail.innerHTML = "<p>기록이 삭제되었어요.</p>";
+    hideDetail();
   }
 }
 
-// 4. 이전 달, 다음 달 버튼
 document.getElementById("prev-month").addEventListener("click", () => {
   month--;
   if (month < 1) {
@@ -292,14 +298,12 @@ document.getElementById("next-month").addEventListener("click", () => {
   showMonth();
 });
 
-// 5. 친구 필터를 바꾸면 달력과 요약을 다시 그립니다.
 friendFilter.addEventListener("change", () => {
   selectedDate = 0;
   showMonth();
-  recordDetail.innerHTML = emptyMessage;
+  hideDetail();
 });
 
-// 6. 날짜를 고른 상태에서 기록 남기기를 누르면 그 날짜가 미리 입력됩니다.
 document.getElementById("write-btn").addEventListener("click", () => {
   localStorage.removeItem("editRecordId");
   if (selectedDate) {

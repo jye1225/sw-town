@@ -21,14 +21,14 @@ function claimTrade(event) {
   const post = trades[button.value];
 
   if (post.claimed) {
-    message.innerText = "이미 나눔이 완료된 물건이에요.";
+    message.innerText = "이미 나눔 신청이 완료된 물건이에요.";
   } else {
     post.claimed = true;
     localStorage.setItem(tradeKey, JSON.stringify(trades));
-    message.innerText = post.name + " 받기를 완료했어요. 안내된 시간과 장소를 확인해 주세요.";
+    message.innerText = post.name + " 나눔 신청을 완료했어요. 안내된 시간과 장소를 확인해 주세요.";
   }
 
-  button.innerText = "나눔 완료";
+  button.innerText = "신청 완료";
   button.disabled = true;
 }
 
@@ -78,10 +78,10 @@ function showTrades() {
     button.type = "button";
     button.className = "btn btn--sm";
     button.value = i;
-    button.innerText = "나눔 받기";
+    button.innerText = "나눔 신청";
 
     if (post.claimed) {
-      button.innerText = "나눔 완료";
+      button.innerText = "신청 완료";
       button.disabled = true;
     }
 
@@ -161,6 +161,22 @@ function writeTrade(event) {
 
   reader.readAsDataURL(file);
 }
+
+// ------- 해인 작업 부분: 버튼 눌러야 열리도록 -------
+const writeButton = document.getElementById("trade-write-btn");
+if (writeButton !== null && form !== null) {
+  writeButton.addEventListener("click", function (event) {
+    if (form.style.display === "grid") {
+      event.preventDefault();
+      form.style.display = "none";
+      writeButton.innerText = "나눔 글 쓰기";
+    } else {
+      form.style.display = "grid";
+      writeButton.innerText = "글쓰기 닫기";
+    }
+  });
+}
+// ---------------------
 
 function startTrade() {
   if (list !== null) {

@@ -1,5 +1,5 @@
-// ------- 해인 작업 부분 -------
-// 핫플레이스: 카테고리 버튼과 검색으로 장소 순위를 걸러 봅니다.
+/* ------- 해인 작업 부분 -------*/
+/* 핫플레이스 */
 
 const hotplaceList = document.getElementById("hotplace-list");
 const placeTabs = document.querySelectorAll("#place-tabs .chip");
@@ -21,8 +21,7 @@ fetch("data/places.json")
     hotplaceList.innerHTML = "<li>핫플레이스를 불러오지 못했어요.</li>";
   });
 
-// 글자 안에 검색어가 들어 있는지 확인합니다.
-// replace로 검색어를 지웠을 때 글자가 달라지면 검색어가 들어 있는 것입니다.
+
 function hasKeyword(text, keyword) {
   if (keyword === "") {
     return true;
@@ -34,18 +33,17 @@ function showPlaces() {
   const keyword = placeSearch.value;
   let html = "";
 
-  // 순위는 전체 기준으로 매기고, 걸러진 장소도 원래 순위를 보여 줍니다.
   for (let i = 0; i < rankedPlaces.length; i++) {
     const place = rankedPlaces[i];
     const categoryMatch = currentCategory === "전체" || place.category === currentCategory;
     if (categoryMatch && hasKeyword(place.name, keyword)) {
       html += `
         <li class="hotplace-card">
-          <img src="${place.image}" alt="${place.name} 사진" class="hotplace-card__img" />
+          <img src="${place.image}" alt="${place.name} 사진" class="hotplace-card__img detail-open" value="${i}" />
           <span class="place-card__rank">${i + 1}</span>
           <div class="hotplace-card__body">
             <span class="tag tag--olive">${place.category}</span>
-            <h2 class="hotplace-card__name">${place.name}</h2>
+            <h2 class="hotplace-card__name detail-open" value="${i}">${place.name}</h2>
             <p class="hotplace-card__desc">${place.desc}</p>
             <p class="hotplace-card__count">만남 기록 ${place.total}개</p>
             <div class="hotplace-card__links">
@@ -65,7 +63,14 @@ function showPlaces() {
   }
   hotplaceList.innerHTML = html;
 
-  // 지도 버튼: 네이버 지도 검색 결과를 새 창으로 엽니다. (10주 window.open)
+  /* 지도 버튼 + 상세 팝업 */
+  const detailOpeners = document.querySelectorAll(".detail-open");
+  for (const opener of detailOpeners) {
+    opener.addEventListener("click", () => {
+      openPlaceModal(rankedPlaces[parseInt(opener.getAttribute("value"))]);
+    });
+  }
+
   const mapButtons = document.querySelectorAll(".map-btn");
   for (const button of mapButtons) {
     button.addEventListener("click", () => {
@@ -86,6 +91,5 @@ for (const tab of placeTabs) {
   });
 }
 
-// 검색창에 글자를 입력할 때마다 목록을 다시 거릅니다.
 placeSearch.addEventListener("keyup", showPlaces);
 // ---------------------

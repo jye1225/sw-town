@@ -1,5 +1,5 @@
 /* ------- 효원 작업 부분 ------- */
-/* 친구 찾기, 목록, 프로필과 공강 비교. 공통 시간표 스타일은 common.css에 있습니다. */
+/* 친구 찾기, 목록, 프로필과 공강 비교. 공통 시간표 스타일은 common.css에 있음*/
 
 .tabs {
   display: flex;
@@ -314,6 +314,30 @@ body:not(:has(.comparison-view:target)) .compare-tab[href="#with-flower"] {
   gap: 10px;
   font-size: 14px;
 }
+
+/* ------- 해인 작업 부분 ------- */
+/* 제안 보내기 등 */
+.shared-slots .slot-card {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-paper);
+}
+
+.slot-card strong {
+  width: 120px;
+}
+
+.slot-card__status {
+  flex-grow: 1;
+  color: var(--color-text-sub);
+}
+
+.slot-card__status--sent {
+  color: var(--color-text);
+  font-weight: 700;
+}
+/* --------------------- */
 
 .back-to-profile {
   margin-top: 24px;

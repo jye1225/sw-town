@@ -28,13 +28,12 @@
           <a href="friend.html" class="gnb__link">FRIEND</a>
           <a href="group.html" class="gnb__link">GROUP</a>
           <a href="calendar.html" class="gnb__link">CALENDAR</a>
-          <a href="mypage.html" class="gnb__link">MY PAGE</a>
-          <a href="login.html" class="profile-btn" id="profile-btn">
-            <svg class="icon" viewBox="0 0 24 24">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-            </svg>
-          </a>
+          <a href="trade.html" class="gnb__link">TRADE</a>
+          <!-- 해인 작업 부분, 다크 모드 켜기/끄기, 로그인/로그아웃 -->
+          <a href="mypage.html" class="gnb__link" id="nav-mypage">MY PAGE</a>
+          <a href="login.html" class="account-link" id="nav-login" value="notice.html">LOGIN</a>
+          <!-- --------------------- -->
+          <button type="button" class="theme-btn" id="theme-toggle" title="다크 모드">⏾</button>
         </nav>
         <!-- --------------------- -->
       </header>
@@ -44,7 +43,7 @@
         <header class="page-intro">
           <div>
             <p class="eyebrow">NOTICE</p>
-            <h1>공지사항 · 자주 묻는 질문</h1>
+            <h1>공지사항 & FAQ</h1>
             <p class="page-description">
               SM TOWN 소식과 자주 묻는 질문을 확인해 보세요.
             </p>
@@ -53,15 +52,15 @@
 
         <div class="chip-list notice-tabs">
           <button type="button" class="chip chip--active" id="tab-notice">공지사항</button>
-          <button type="button" class="chip" id="tab-faq">자주 묻는 질문</button>
+          <button type="button" class="chip" id="tab-faq">FAQ</button>
         </div>
 
-        <!-- 공지사항 목록: notice.js가 notice.json을 불러와 채웁니다. -->
+        <!-- 공지사항 목록 -->
         <section id="notice-section">
           <ul class="notice-list" id="notice-list"></ul>
         </section>
 
-        <!-- 자주 묻는 질문: 질문을 누르면 답이 펼쳐집니다. -->
+        <!--FAQ-->
         <section id="faq-section" class="faq-section">
           <input
             type="search"
@@ -74,11 +73,8 @@
       </div>
 
       <footer class="site-footer site-footer--compact">
-        <p>© 2026 SM TOWN. 모든 권리 보유.</p>
-        <p>
-          <a href="about.html">서비스 소개</a> ·
-          <a href="notice.html">공지사항</a> · SM TOWN 팀 | 대학 팀 프로젝트
-        </p>
+        <p>© 2026 SM TOWN</p>
+        <p><a href="about.html">SM Town 소개</a> | <a href="notice.html">공지사항과 FAQ</a></p>
       </footer>
     </div>
 

@@ -1,5 +1,4 @@
 /* ------- 해인 작업 부분 ------- */
-/* 서비스 소개: 한 화면에 한 페이지씩 보여 주고 JS가 위아래로 이동시킵니다. (12주 휠 예제) */
 .about-body {
   height: 100vh;
   overflow: hidden;
@@ -28,7 +27,6 @@
   text-decoration: underline;
 }
 
-/* 오른쪽 점: 세로로 가운데 정렬 */
 .about-dots {
   position: fixed;
   z-index: 5;
@@ -130,7 +128,7 @@
   }
 }
 
-/* 좁은 화면: 일반 스크롤로 내려 보고, 사진과 글을 세로로 쌓습니다. */
+
 @media screen and (max-width: 768px) {
   .about-body {
     height: auto;

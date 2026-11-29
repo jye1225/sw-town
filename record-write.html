@@ -26,24 +26,18 @@
           <a href="index.html" class="gnb__link">HOME</a>
           <a href="friend.html" class="gnb__link">FRIEND</a>
           <a href="group.html" class="gnb__link">GROUP</a>
-          <a
-            href="calendar.html"
-            class="gnb__link is-active"
-            >CALENDAR</a
-          >
+          <a href="calendar.html" class="gnb__link is-active">CALENDAR</a>
           <a href="trade.html" class="gnb__link">TRADE</a>
-          <a href="mypage.html" class="gnb__link">MY PAGE</a>
-          <a href="login.html" class="profile-btn" id="profile-btn">
-            <svg class="icon" viewBox="0 0 24 24">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-            </svg>
-          </a>
+          <!-- 해인 작업 부분, 다크 모드 켜기/끄기, 로그인/로그아웃 -->
+          <a href="mypage.html" class="gnb__link" id="nav-mypage">MY PAGE</a>
+          <a href="login.html" class="account-link" id="nav-login" value="record-write.html">LOGIN</a>
+          <!-- --------------------- -->
+          <button type="button" class="theme-btn" id="theme-toggle" title="다크 모드">⏾</button>
         </nav>
       </header>
       <div
         id="main-content"
-        class="page-main page-main--padded calendar-page"
+        class="page-main page-main--padded calendar-page record-write-page"
       >
         <header class="page-intro">
           <div>
@@ -55,7 +49,7 @@
           </div>
         </header>
 
-        <!-- 로그인하지 않았을 때 폼 대신 보여 줍니다. -->
+        <!-- 로그인하지 않았을 때  -->
         <div class="login-notice" id="login-notice">
           <p>만남 기록은 로그인 후 남길 수 있어요.</p>
           <a href="login.html" class="btn btn--sm btn--primary btn--inline">로그인하러 가기</a>
@@ -63,8 +57,8 @@
 
         <form class="record-form" id="record-form" action="calendar.html" method="get">
           <div class="form-row">
-            <label for="record-date" class="form-row__label">날짜</label>
-            <input type="date" id="record-date" class="form-row__input" required />
+            <label for="record-date" class="form-row__label">날짜와 시간</label>
+            <input type="datetime-local" id="record-date" class="form-row__input" required />
           </div>
 
           <div class="form-row">
@@ -79,39 +73,62 @@
           </div>
 
           <div class="form-row">
-            <label for="record-place" class="form-row__label">장소</label>
+            <p class="form-row__label">장소 종류</p>
+            <div class="chip-list" id="place-type-chips">
+              <button type="button" class="chip" value="카페">카페</button>
+              <button type="button" class="chip" value="공원">공원</button>
+              <button type="button" class="chip" value="식당">식당</button>
+              <button type="button" class="chip" value="교내">교내</button>
+              <button type="button" class="chip" value="베이커리">베이커리</button>
+            </div>
+            <div class="add-row">
+              <input
+                type="text"
+                id="place-type-name"
+                class="form-row__input"
+                placeholder="목록에 없는 장소 종류 (예: 노래방)"
+              />
+              <button type="button" class="btn btn--sm" id="place-type-add-btn">추가</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="record-place" class="form-row__label">장소 이름</label>
             <input
               type="text"
               id="record-place"
               class="form-row__input"
-              placeholder="장소를 입력하거나 아래 핫플레이스를 눌러 주세요"
+              placeholder="예: 카페 SNOW, 효창공원"
               required
             />
-            <!-- places.json의 장소 이름을 record-write.js가 버튼으로 만듭니다. -->
-            <div class="chip-list" id="place-chips"></div>
           </div>
 
-          <fieldset class="form-row">
-            <legend class="form-row__label">함께한 친구</legend>
-            <div class="check-list">
-              <label class="check-item"><input type="checkbox" class="friend-check" value="꽃송이" /> 꽃송이</label>
-              <label class="check-item"><input type="checkbox" class="friend-check" value="별송이" /> 별송이</label>
-              <label class="check-item"><input type="checkbox" class="friend-check" value="달송이" /> 달송이</label>
-              <label class="check-item"><input type="checkbox" class="friend-check" value="봄송이" /> 봄송이</label>
+          <div class="form-row">
+            <p class="form-row__label">함께한 친구 (여러 명 선택 가능)</p>
+            <div class="chip-list" id="friend-chips"></div>
+            <div class="add-row">
+              <input
+                type="text"
+                id="friend-name"
+                class="form-row__input"
+                placeholder="목록에 없는 친구 이름"
+              />
+              <button type="button" class="btn btn--sm" id="friend-add-btn">추가</button>
             </div>
-          </fieldset>
+          </div>
 
           <div class="form-row">
-            <label for="record-photo" class="form-row__label">사진</label>
-            <select id="record-photo" class="form-row__input">
-              <option value="images/memory/meeting-photo-01.png">사진 1</option>
-              <option value="images/memory/meeting-photo-02.png">사진 2</option>
-              <option value="images/memory/meeting-photo-03.png">사진 3</option>
-              <option value="images/memory/meeting-photo-04.png">사진 4</option>
-              <option value="images/memory/meeting-photo-05.png">사진 5</option>
-            </select>
+            <label for="record-photo" class="form-row__label">
+              사진 (JPG, PNG, WebP / 1MB 이하, 선택)
+            </label>
+            <input
+              type="file"
+              id="record-photo"
+              class="form-row__file"
+              accept="image/jpeg,image/png,image/webp"
+            />
             <img
-              src="images/memory/meeting-photo-01.png"
+              src="images/profile/snow-avatar.svg"
               alt="선택한 사진 미리보기"
               class="photo-preview"
               id="photo-preview"
@@ -123,7 +140,7 @@
             <textarea
               id="record-memo"
               class="form-row__input form-row__textarea"
-              placeholder="그날의 기억을 짧게 남겨 주세요"
+              placeholder="친구와의 기억을 기록해 주세요"
             ></textarea>
             <p class="muted" id="memo-count">0 / 100자</p>
           </div>
@@ -140,11 +157,8 @@
       </div>
 
       <footer class="site-footer site-footer--compact">
-        <p>© 2026 SM TOWN. 모든 권리 보유.</p>
-        <p>
-          <a href="about.html">서비스 소개</a> ·
-          <a href="notice.html">공지사항</a> · SM TOWN 팀 | 대학 팀 프로젝트
-        </p>
+        <p>© 2026 SM TOWN</p>
+        <p><a href="about.html">SM Town 소개</a> | <a href="notice.html">공지사항과 FAQ</a></p>
       </footer>
     </div>
 

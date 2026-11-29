@@ -3,9 +3,49 @@
     {
       "name": "A4 클리어 파일",
       "photo": "",
-      "description": "깨끗하게 쓴 투명 파일 두 개 나눔해요!.",
+      "description": "투명 파일 남아서 두 개 나눔해요!.",
       "place": "학생회관 1층 안내판 옆",
       "dropoffTime": "2026-12-4 13:00 ",
+      "claimed": false
+    },
+    {
+      "name": "전공책 「경영학원론」",
+      "photo": "images/group/books.svg",
+      "description": "필기 조금 있어요 ㅠㅠ 1학년 경영학원론 수업에서 쓴 책이에요.",
+      "place": "순헌관 1층 사물함 앞",
+      "dropoffTime": "2026-12-02T12:30",
+      "claimed": false
+    },
+    {
+      "name": "텀블러 (350ml)",
+      "photo": "images/group/coffee.svg",
+      "description": "텀블러가 너무 많아져서 나눔합니다~~",
+      "place": "학생회관 2층 휴게실",
+      "dropoffTime": "2026-12-03T15:00",
+      "claimed": false
+    },
+    {
+      "name": "수채화 물감 세트",
+      "photo": "images/group/art.svg",
+      "description": "일부는 썼고 일부는 새거예요 필요하신 분 가져가세용",
+      "place": "미술대학 1층 입구",
+      "dropoffTime": "2026-12-05T13:30",
+      "claimed": false
+    },
+    {
+      "name": "운동화 끈 (새 제품)",
+      "photo": "images/group/walk.svg",
+      "description": "1+1 행사로 산 운동화 끈인데, 한 개는 필요 없어서 나눔합니다!",
+      "place": "중앙도서관 1층 사물함 옆",
+      "dropoffTime": "2026-12-06T10:00",
+      "claimed": false
+    },
+    {
+      "name": "야구 응원 막대",
+      "photo": "images/group/baseball.svg",
+      "description": "응원 갔다가 샀는데 안 쓸 것 같아서 나눔합니다 딱 한번 썼어요",
+      "place": "학생회관 1층 안내판 옆",
+      "dropoffTime": "2026-12-07T16:00",
       "claimed": false
     }
   ]

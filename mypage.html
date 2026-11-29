@@ -22,8 +22,11 @@
           <a href="group.html" class="gnb__link">GROUP</a>
           <a href="calendar.html" class="gnb__link">CALENDAR</a>
           <a href="trade.html" class="gnb__link">TRADE</a>
-          <a href="mypage.html" class="gnb__link is-active">MY PAGE</a>
-          <a href="login.html" class="account-link" id="profile-btn">로그인</a>
+          <!-- 해인 작업 부분, 다크 모드 켜기/끄기, 로그인/로그아웃 -->
+          <a href="mypage.html" class="gnb__link is-active" id="nav-mypage">MY PAGE</a>
+          <a href="login.html" class="account-link" id="nav-login" value="mypage.html">LOGIN</a>
+          <!-- ---------------------- -->
+          <button type="button" class="theme-btn" id="theme-toggle" title="다크 모드">⏾</button>
         </nav>
       </header>
       <main class="page-main member-main">
@@ -32,7 +35,9 @@
             <h1>마이페이지</h1>
             <p class="page-description">내 프로필과 모임을 확인해 보세요.</p>
           </div>
-          <a href="record-write.html" class="btn btn--sm">만남 기록 남기기</a>
+          <button type="button" class="btn btn--sm" id="member-logout" hidden>
+            로그아웃
+          </button>
         </header>
         <p id="login-hint" class="login-hint" hidden>
           로그인하면 내 취향과 모임을 저장할 수 있어요.
@@ -41,7 +46,9 @@
         <p id="page-message" class="page-message" hidden></p>
 
         <div class="profile-stack">
+          <!-- ------- 해인 작업 부분: 레이아웃 정리 ------- -->
           <section class="panel profile-summary">
+            <a href="profile-edit.html" class="text-link profile-edit-btn">프로필 수정</a>
             <img
               id="my-photo"
               class="profile-photo"
@@ -56,36 +63,16 @@
                 <span class="tag" id="my-mbti"></span>
               </div>
               <p id="my-info" class="muted"></p>
+              <div id="my-interests" class="tags profile-tags"></div>
+              <p class="profile-song">♪ <span id="my-song"></span></p>
               <p id="my-introduction" class="profile-bio"></p>
               <p class="profile-stats">
-                친구 <strong id="my-friend-count">0명</strong>, 참여 모임
+                친구 <strong id="my-friend-count">0명</strong> 참여 모임
                 <strong id="my-join-count">0개</strong>
               </p>
             </div>
-            <a href="profile-edit.html" class="btn btn--sm">프로필 수정</a>
           </section>
-          <nav class="profile-shortcuts">
-            <a class="panel shortcut" href="friends.html"
-              ><h2>친구 목록</h2>
-              <p>함께하는 친구들</p></a
-            ><a class="panel shortcut" href="calendar.html"
-              ><h2>만남 기록 캘린더</h2>
-              <p>추억을 다시 만나요</p></a
-            ><a class="panel shortcut" href="group-create.html"
-              ><h2>소모임 만들기</h2>
-              <p>좋아하는 일을 함께해요</p></a
-            >
-          </nav>
-          <div class="profile-columns">
-            <section class="panel">
-              <h2>관심사</h2>
-              <div id="my-interests" class="tags"></div>
-            </section>
-            <section class="panel">
-              <h2>요즘 좋아하는 노래</h2>
-              <p id="my-song" class="song-text"></p>
-            </section>
-          </div>
+          <!-- --------------------- -->
           <section class="panel" id="my-groups">
             <div class="panel-heading">
               <h2>나의 소모임</h2>
@@ -100,7 +87,7 @@
                 내가 만든 모임
               </button>
             </div>
-            <div id="my-groups-list" class="group-grid my-groups-grid"></div>
+            <ul id="my-groups-list" class="my-group-list"></ul>
           </section>
           <section class="panel">
             <div class="panel-heading">
@@ -111,9 +98,6 @@
             </div>
             <div class="table-scroll">
               <table class="week-table">
-                <caption>
-                  내 주간 시간표
-                </caption>
                 <thead>
                   <tr>
                     <th scope="col">시간</th>
@@ -129,25 +113,14 @@
             </div>
           </section>
           <section class="panel">
-            <h2>나의 활동 배지</h2>
+            <h2 class="panel-title">나의 활동 배지</h2>
             <ul id="badge-list" class="badge-list"></ul>
-          </section>
-          <section class="panel settings-panel">
-            <div>
-              <h2>화면 설정</h2>
-              <label class="theme-option"
-                ><input id="dark-mode" type="checkbox" /> 다크모드 사용</label
-              >
-            </div>
-            <button type="button" class="btn btn--sm" id="member-logout" hidden>
-              로그아웃
-            </button>
           </section>
         </div>
       </main>
       <footer class="site-footer site-footer--compact">
-        <p>2026 SM TOWN.</p>
-        <a href="notice.html">공지사항과 자주 묻는 질문</a>
+        <p>© 2026 SM TOWN</p>
+        <p><a href="about.html">SM Town 소개</a> | <a href="notice.html">공지사항과 FAQ</a></p>
       </footer>
     </div>
     <script src="js/auth.js"></script>

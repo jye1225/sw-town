@@ -1,5 +1,5 @@
-// ------- 해인 작업 부분 -------
-// 서비스 소개: 마우스 휠, 방향키, 오른쪽 점으로 한 화면씩 넘깁니다.
+/* ------- 해인 작업 부분 -------*/
+/* 서비스 소개 */
 
 const pageContainer = document.getElementById("page-container");
 const pages = document.querySelectorAll(".about-page");
@@ -7,12 +7,11 @@ const dots = document.querySelectorAll(".about-dot");
 const totalPages = pages.length;
 
 let currentPage = 0;
-let isMoving = false; // 넘어가는 중에는 휠 입력을 잠깐 무시합니다.
+let isMoving = false;
 
-// 소개 페이지를 봤으니 메인의 첫 방문 안내는 더 띄우지 않습니다.
 localStorage.setItem("visited", "true");
 
-// 휴대폰처럼 좁은 화면에서는 한 화면씩 넘기지 않고 일반 스크롤을 씁니다.
+/* 모바일 화면 처리 */
 function isWideScreen() {
   return window.innerWidth > 768;
 }
@@ -70,7 +69,7 @@ for (let i = 0; i < dots.length; i++) {
   });
 }
 
-// 창 크기가 바뀌면 현재 화면 위치를 다시 맞춥니다.
+
 window.addEventListener("resize", () => {
   if (isWideScreen()) {
     scrollToPage(currentPage);

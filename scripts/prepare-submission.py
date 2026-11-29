@@ -1,8 +1,3 @@
-"""Create a standalone, renamed submission without changing GitHub Pages paths.
-
-Requires Python 3, Node.js and sharp for JPEG conversion. SHARP_MODULE may point
-to an existing sharp installation; the website itself needs no dependencies.
-"""
 import argparse
 import base64
 import json
@@ -32,7 +27,6 @@ def main():
 
     name = f'{args.team_number}_{args.team_name}'
     parent = ROOT / 'output' / 'submission'
-    # Use a fresh directory on every run; never recursively remove prior output.
     destination = parent / name
     number = 2
     while destination.exists():
@@ -72,15 +66,12 @@ const jobs = JSON.parse(fs.readFileSync(0, 'utf8'));
     subprocess.run(['node', '-e', convert], input=json.dumps(image_jobs), text=True,
                    encoding='utf-8', check=True, env=os.environ.copy())
 
-    # HTML paths in href/src and existing authentication scripts are both mapped.
-    # A token matcher avoids replacing part of an unrelated longer filename.
+
     pattern = re.compile(r'(?<![\w/.-])(' + '|'.join(re.escape(k) for k in sorted(mapping, key=len, reverse=True)) + r')(?![\w.-])')
     for source in pages:
         text = pattern.sub(lambda match: mapping[match.group(1)], source.read_text(encoding='utf-8'))
         (destination / mapping[source.name]).write_text(text, encoding='utf-8', newline='\n')
 
-    # Copy only referenced stylesheets. Embed the unchanged local font bytes in
-    # CSS so the ZIP contains HTML, CSS, JPEGs and the PDF only.
     styles = set()
     for page in destination.glob('*.html'):
         styles.update(re.findall(r'href="(css/[^"?#]+\.css)"', page.read_text(encoding='utf-8')))

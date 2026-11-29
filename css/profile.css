@@ -42,19 +42,6 @@
   color: var(--color-text);
   margin: 0 8px;
 }
-.profile-shortcuts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.shortcut h2 {
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-.shortcut:hover {
-  border-color: var(--color-brand);
-  background: var(--color-surface-sunken);
-}
 .profile-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -64,7 +51,7 @@
 .song-text {
   margin-top: 18px;
 }
-/* 친구 프로필에서도 쓰므로 함께 유지합니다. */
+
 .interest-panel .tags {
   margin: 16px 0;
 }
@@ -89,9 +76,6 @@
 .music strong {
   display: block;
   font-size: 14px;
-}
-.my-groups-grid {
-  margin-top: 20px;
 }
 .profile-basic {
   display: grid;
@@ -143,52 +127,6 @@
 .interest-option:hover {
   border-color: var(--color-brand);
 }
-.badge-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  list-style: none;
-  margin-top: 20px;
-}
-.activity-badge {
-  padding: 16px;
-  border: 1px dashed var(--color-border);
-  border-radius: 10px;
-  color: var(--color-muted);
-}
-.activity-badge.earned {
-  background: var(--color-active);
-  border: 1px solid var(--color-active-border);
-  color: var(--color-text);
-}
-.activity-badge span {
-  display: block;
-  font-size: 15px;
-  margin-top: 7px;
-}
-.settings-panel {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.theme-option {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-  cursor: pointer;
-}
-.theme-option input {
-  width: 22px;
-  height: 22px;
-}
-.my-groups-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
 @media (max-width: 1024px) {
   .profile-summary {
     flex-wrap: wrap;
@@ -201,16 +139,9 @@
   }
 }
 @media (max-width: 768px) {
-  .profile-shortcuts,
   .profile-columns,
-  .my-groups-grid {
-    grid-template-columns: 1fr;
-  }
   .profile-basic {
     grid-template-columns: 1fr;
-  }
-  .profile-summary .btn {
-    width: 100%;
   }
 }
 @media (max-width: 480px) {
@@ -222,12 +153,190 @@
     align-items: flex-start;
     gap: 16px;
   }
-  .profile-fields,
-  .badge-list {
+  .profile-fields {
     grid-template-columns: 1fr;
   }
   .full-field {
     grid-column: 1;
+  }
+}
+/* --------------------- */
+
+/* ------- 해인 작업 부분: 마이페이지 정리 ------- */
+.profile-summary {
+  position: relative;
+}
+
+.profile-edit-btn {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+}
+
+.profile-summary__body {
+  padding-right: 80px;
+}
+
+.profile-tags {
+  margin-top: 10px;
+}
+
+.profile-tags .tag {
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+.profile-song {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* 나의 소모임 */
+.my-group-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  list-style: none;
+}
+
+.my-group-list .empty-state {
+  width: 100%;
+}
+
+.my-group {
+  width: 23.5%;
+  margin: 0 2% 10px 0;
+}
+
+.my-group:nth-child(4n) {
+  margin-right: 0;
+}
+
+.my-group__link {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-paper);
+  transition: border-color 0.2s;
+}
+
+.my-group__link:hover {
+  border-color: var(--color-brand);
+}
+
+.my-group__img {
+  width: 56px;
+  height: 56px;
+  margin-right: 12px;
+  border-radius: 8px;
+  background: var(--color-olive-light);
+  object-fit: cover;
+}
+
+.my-group__name {
+  display: block;
+  font-size: 15px;
+}
+
+.my-group__meta {
+  display: block;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* 내 주간 시간표 */
+.member-main .week-table .free-time {
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.member-main .week-table .course {
+  background: var(--color-active);
+  color: var(--color-text);
+}
+
+/* 나의 활동 배지(게임 도전과제 느낌?) */
+.badge-list {
+  display: flex;
+  margin-top: 20px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.activity-badge {
+  min-width: 120px;
+  width: 120px;
+  margin-right: 16px;
+  text-align: center;
+  opacity: 0.4;
+}
+
+.activity-badge.earned {
+  opacity: 1;
+}
+
+.badge-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 아이콘 파일이 없을 때 임시로 */
+.badge-icon--empty {
+  display: none;
+  border: 2px dashed var(--color-border);
+  background: var(--color-surface);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 76px;
+  color: var(--color-muted);
+}
+
+.badge-title {
+  display: block;
+  font-size: 14px;
+}
+
+.badge-desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+@media screen and (max-width: 1024px) {
+  .my-group,
+  .my-group:nth-child(4n) {
+    width: 49%;
+    margin-right: 2%;
+  }
+
+  .my-group:nth-child(2n) {
+    margin-right: 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .profile-summary__body {
+    padding-right: 0;
+  }
+
+  .profile-edit-btn {
+    top: 18px;
+    right: 18px;
+  }
+
+  .my-group,
+  .my-group:nth-child(4n) {
+    width: 100%;
+    margin-right: 0;
   }
 }
 /* --------------------- */

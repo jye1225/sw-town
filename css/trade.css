@@ -61,8 +61,9 @@
   cursor: default;
 }
 
+/* 해인 작업 부분 */
 .trade-form {
-  display: grid;
+  display: none;
   gap: 10px;
   max-width: 640px;
   margin-top: 24px;

@@ -12,7 +12,7 @@
       "name": "이촌 한강공원",
       "category": "놀거리",
       "count": 17,
-      "desc": "노을 시간에 맞춰 가면 산책하기 가장 좋아요.",
+      "desc": "노을 시간에 맞춰 가는 걸 추천해요!",
       "image": "images/memory/meeting-photo-03.png",
       "link": "group-detail.html#walk"
     },
@@ -20,7 +20,7 @@
       "name": "청파동 파스타집",
       "category": "맛집",
       "count": 14,
-      "desc": "수업 끝나고 저녁 먹으러 많이 가는 파스타집이에요.",
+      "desc": "점심 할인이 있으니 꼭 점심 시간에 들러 보세요.",
       "image": "images/memory/meeting-photo-01.png",
       "link": "group-detail.html#cafe"
     },
@@ -36,7 +36,7 @@
       "name": "학교 근처 북카페",
       "category": "카페",
       "count": 10,
-      "desc": "조용해서 책 이야기 나누기 좋은 카페예요.",
+      "desc": "조용해서 책 이야기 나누기 좋은 카페예요. 커피도 맛있어요!",
       "image": "images/memory/meeting-photo-04.png",
       "link": "group-detail.html#reading"
     },
@@ -52,7 +52,7 @@
       "name": "효창동 떡볶이집",
       "category": "맛집",
       "count": 8,
-      "desc": "양이 많아서 여럿이 나눠 먹기 좋아요.",
+      "desc": "양이 많아서 여럿이 나눠 먹기 좋아요. 계란 추가 필수!",
       "image": "images/memory/meeting-photo-01.png",
       "link": "group-detail.html#cafe"
     },
@@ -68,7 +68,7 @@
       "name": "눈송이 베이커리",
       "category": "카페",
       "count": 7,
-      "desc": "갓 구운 빵이 나오는 오후 3시가 제일 붐벼요.",
+      "desc": "갓 구운 빵이 나오는 오전 8시, 오후 3시에 들러 보세요!",
       "image": "images/memory/meeting-photo-02.png",
       "link": "group-detail.html#cafe"
     },
@@ -76,8 +76,48 @@
       "name": "학교 앞 덮밥집",
       "category": "맛집",
       "count": 5,
-      "desc": "혼밥하기에도 편한 빠른 덮밥집이에요.",
+      "desc": "혼밥 추천 덮밥집이에요.",
       "image": "images/memory/meeting-photo-05.png",
+      "link": "group-detail.html#cafe"
+    },
+    {
+      "name": "청파동 수제버거",
+      "category": "맛집",
+      "count": 12,
+      "desc": "두툼한 패티가 유명! 학생 할인도 있어요~",
+      "image": "images/memory/meeting-photo-01.png",
+      "link": "group-detail.html#cafe"
+    },
+    {
+      "name": "효창동 브런치 카페",
+      "category": "카페",
+      "count": 9,
+      "desc": "주말 오전에 느긋하게 브런치를 즐겨요!",
+      "image": "images/memory/meeting-photo-02.png",
+      "link": "group-detail.html#cafe"
+    },
+    {
+      "name": "코인노래방",
+      "category": "놀거리",
+      "count": 8,
+      "desc": "시험 끝난 날 스트레스 풀러 가기 좋은 곳이에요.",
+      "image": "images/memory/meeting-photo-04.png",
+      "link": "group-detail.html#walk"
+    },
+    {
+      "name": "미술관",
+      "category": "놀거리",
+      "count": 7,
+      "desc": "무료 전시가 많아서 공강 시간에 둘러보기 좋아요.",
+      "image": "images/group/art.svg",
+      "link": "group-detail.html#exhibition"
+    },
+    {
+      "name": "숙대 앞 디저트 카페",
+      "category": "카페",
+      "count": 6,
+      "desc": "케이크와 과자가 예쁘기로 유명! 사진 찍기 좋아요.",
+      "image": "images/group/coffee.svg",
       "link": "group-detail.html#cafe"
     }
   ]
