@@ -3,118 +3,89 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="author" content="16팀 SM TOWN · 이해인, 장예은, 조효원" />
+    <meta name="author" content="16팀 SM TOWN 이해인, 장예은, 조효원" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="프로필 수정 · 눈송이들의 취향이 만나는 곳, SM TOWN"
-    />
+    <meta name="description" content="프로필 정보를 수정해 주세요." />
     <title>프로필 수정 | SM TOWN</title>
     <link rel="stylesheet" href="css/common.css" />
     <link rel="stylesheet" href="css/profile.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script src="js/theme.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">본문으로 바로 가기</a>
     <div class="page page--content">
       <header class="site-header site-header--compact">
         <a href="index.html" class="logo">SM TOWN.</a>
-        <nav class="gnb gnb--compact" aria-label="주요 메뉴">
+        <nav class="gnb gnb--compact">
           <a href="index.html" class="gnb__link">HOME</a>
           <a href="friend.html" class="gnb__link">FRIEND</a>
           <a href="group.html" class="gnb__link">GROUP</a>
           <a href="calendar.html" class="gnb__link">CALENDAR</a>
-          <a href="mypage.html" class="gnb__link is-active" aria-current="page"
-            >MY PAGE</a
-          >
-          <a href="login.html" class="profile-btn" aria-label="로그인">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-            </svg>
-          </a>
+          <a href="trade.html" class="gnb__link">TRADE</a>
+          <a href="mypage.html" class="gnb__link is-active">MY PAGE</a>
+          <a href="login.html" class="account-link" id="profile-btn">로그인</a>
         </nav>
       </header>
-
-      <main id="main-content" class="page-main page-main--padded">
+      <main class="page-main member-main">
         <header class="page-intro">
           <div>
-            <p class="eyebrow">A LITTLE MORE YOU</p>
             <h1>프로필 수정</h1>
-            <p class="page-description">
-              취향과 일상을 담아, 나를 조금 더 소개해 주세요.
-            </p>
+            <p class="page-description">프로필 정보를 수정해 주세요.</p>
           </div>
-          <a class="text-link" href="mypage.html">마이페이지로 돌아가기 ↗</a>
+          <a class="btn btn--sm" href="mypage.html">마이페이지</a>
         </header>
+        <p id="login-hint" class="login-hint" hidden>
+          로그인하면 내 취향과 모임을 저장할 수 있어요.
+          <a href="login.html">로그인하기</a>
+        </p>
+        <p id="page-message" class="page-message" hidden></p>
 
-        <!-- HTML/CSS 입력 화면: 주소 조각으로 확인 안내를 열고 입력한 내용은 현재 화면에서 유지합니다. -->
-        <div
-          class="profile-form"
-          id="profile-form"
-          role="form"
-          aria-label="프로필 입력"
-          aria-describedby="save-note"
-        >
+        <form id="profile-edit-form" class="member-form">
           <section class="panel">
             <fieldset>
               <legend>기본 정보</legend>
               <div class="profile-basic">
                 <div class="profile-upload">
                   <img
+                    id="profile-preview"
                     class="profile-photo"
                     src="images/profile/snow-avatar.svg"
-                    alt="현재 프로필 일러스트"
+                    alt="선택한 프로필 사진 미리보기"
                     width="110"
                     height="128"
-                  />
-                  <label for="profile-image">프로필 사진 선택</label>
-                  <input
-                    type="file"
+                  /><label for="profile-image">프로필 사진 선택</label
+                  ><input
                     id="profile-image"
-                    name="profile-image"
-                    accept="image/png,image/jpeg,image/webp"
-                    aria-describedby="photo-help"
-                  />
-                  <span id="photo-help" class="muted"
-                    >JPG · PNG · WEBP<br />선택한 파일명을 확인해 주세요.</span
-                  >
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                  /><small>JPG, PNG, WebP 파일(600KB 이하)</small
+                  ><button id="photo-reset" type="button" class="text-button">
+                    기본 일러스트로
+                  </button>
                 </div>
                 <div class="profile-fields">
-                  <div class="field">
-                    <label for="nickname">닉네임</label>
-                    <input
+                  <label class="field" for="nickname"
+                    >닉네임<input
                       id="nickname"
-                      name="nickname"
-                      value="눈송이"
-                      maxlength="12"
-                      autocomplete="nickname"
-                      required
-                      aria-describedby="nickname-help"
-                    />
-                    <small id="nickname-help">최대 12자</small>
-                  </div>
-                  <div class="field">
-                    <label for="age">나이</label>
-                    <input
-                      type="number"
+                      maxlength="10"
+                      required /></label
+                  ><label class="field" for="age"
+                    >나이<input
                       id="age"
-                      name="age"
-                      value="22"
+                      type="number"
                       min="18"
                       max="100"
-                    />
-                  </div>
-                  <div class="field">
-                    <label for="mbti">MBTI</label>
-                    <select id="mbti" name="mbti">
-                      <option value="">선택 안 함</option>
+                      step="1"
+                      required /></label
+                  ><label class="field" for="mbti"
+                    >MBTI<select id="mbti">
                       <option>ISTJ</option>
                       <option>ISFJ</option>
                       <option>INFJ</option>
                       <option>INTJ</option>
                       <option>ISTP</option>
                       <option>ISFP</option>
-                      <option selected>INFP</option>
+                      <option>INFP</option>
                       <option>INTP</option>
                       <option>ESTP</option>
                       <option>ESFP</option>
@@ -124,252 +95,96 @@
                       <option>ESFJ</option>
                       <option>ENFJ</option>
                       <option>ENTJ</option>
-                    </select>
-                  </div>
-                  <p class="field-help">
-                    친구들에게 보여 줄 이름과 나를 표현하는 정보를 입력해
-                    주세요.
-                  </p>
+                    </select></label
+                  ><label class="field full-field" for="department"
+                    >학교/학과<input id="department" maxlength="40" required
+                  /></label>
                 </div>
               </div>
             </fieldset>
           </section>
-
           <section class="panel">
-            <fieldset aria-describedby="interests-help">
+            <fieldset>
               <legend>관심사 선택</legend>
-              <p id="interests-help" class="muted">
-                좋아하는 것을 골라 주세요. 여러 개를 선택할 수 있어요.
-              </p>
+              <p class="muted">좋아하는 것을 여러 개 골라 주세요.</p>
               <div class="interest-choices">
-                <label class="interest-choice"
-                  ><input
-                    type="checkbox"
-                    name="interests"
-                    value="독서"
-                    checked
-                  /><span>독서</span></label
-                >
-                <label class="interest-choice"
-                  ><input
-                    type="checkbox"
-                    name="interests"
-                    value="영화"
-                    checked
-                  /><span>영화</span></label
-                >
-                <label class="interest-choice"
-                  ><input
-                    type="checkbox"
-                    name="interests"
-                    value="산책"
-                    checked
-                  /><span>산책</span></label
-                >
-                <label class="interest-choice"
-                  ><input
-                    type="checkbox"
-                    name="interests"
-                    value="카페"
-                    checked
-                  /><span>카페</span></label
-                >
-                <label class="interest-choice"
-                  ><input type="checkbox" name="interests" value="음악" /><span
-                    >음악</span
-                  ></label
-                >
-                <label class="interest-choice"
-                  ><input type="checkbox" name="interests" value="야구" /><span
-                    >야구</span
-                  ></label
-                >
-                <label class="interest-choice"
-                  ><input type="checkbox" name="interests" value="사진" /><span
-                    >사진</span
-                  ></label
-                >
-                <label class="interest-choice"
-                  ><input type="checkbox" name="interests" value="전시" /><span
-                    >전시</span
-                  ></label
-                >
-                <label class="interest-choice"
-                  ><input type="checkbox" name="interests" value="여행" /><span
-                    >여행</span
-                  ></label
-                >
-                <label class="interest-choice"
-                  ><input type="checkbox" name="interests" value="요리" /><span
-                    >요리</span
-                  ></label
-                >
-                <label class="interest-choice"
-                  ><input type="checkbox" name="interests" value="게임" /><span
-                    >게임</span
-                  ></label
-                >
-                <label class="interest-choice"
-                  ><input type="checkbox" name="interests" value="운동" /><span
-                    >운동</span
-                  ></label
+                <label class="interest-option"
+                  ><input type="checkbox" name="interests" value="독서" />
+                  독서</label
+                ><label class="interest-option"
+                  ><input type="checkbox" name="interests" value="영화" />
+                  영화</label
+                ><label class="interest-option"
+                  ><input type="checkbox" name="interests" value="산책" />
+                  산책</label
+                ><label class="interest-option"
+                  ><input type="checkbox" name="interests" value="카페" />
+                  카페</label
+                ><label class="interest-option"
+                  ><input type="checkbox" name="interests" value="음악" />
+                  음악</label
+                ><label class="interest-option"
+                  ><input type="checkbox" name="interests" value="야구" />
+                  야구</label
+                ><label class="interest-option"
+                  ><input type="checkbox" name="interests" value="사진" />
+                  사진</label
+                ><label class="interest-option"
+                  ><input type="checkbox" name="interests" value="전시" />
+                  전시</label
+                ><label class="interest-option"
+                  ><input type="checkbox" name="interests" value="여행" />
+                  여행</label
+                ><label class="interest-option"
+                  ><input type="checkbox" name="interests" value="보드게임" />
+                  보드게임</label
                 >
               </div>
             </fieldset>
           </section>
-
           <section class="panel">
             <fieldset>
               <legend>취향과 자기소개</legend>
-              <div class="field">
-                <label for="favorite-song">요즘 좋아하는 노래</label>
-                <input
+              <label class="field" for="favorite-song"
+                >요즘 좋아하는 노래<input
                   id="favorite-song"
-                  name="favorite-song"
-                  value="밤편지 — 아이유"
                   maxlength="100"
-                  placeholder="노래 제목과 가수를 입력해 주세요"
-                />
-              </div>
-              <div class="field field--stacked">
-                <label for="introduction">자기소개</label>
-                <textarea
+                  placeholder="노래 제목과 가수" /></label
+              ><label class="field" for="introduction"
+                >자기소개<textarea
                   id="introduction"
-                  name="introduction"
                   maxlength="300"
-                  rows="4"
-                  aria-describedby="introduction-help"
-                >
-작은 행복을 함께 나누는 걸 좋아해요.&#10;책과 산책, 그리고 좋은 사람들과 보내는 시간을 좋아합니다.</textarea
-                >
-                <small id="introduction-help"
-                  >나를 편하게 소개해 주세요. 최대 300자까지 입력할 수
-                  있어요.</small
-                >
-              </div>
+                  rows="5"
+                  placeholder="좋아하는 일과 함께하고 싶은 활동을 소개해 주세요."
+                ></textarea>
+              </label>
             </fieldset>
           </section>
-
-          <section class="panel" aria-labelledby="edit-week-heading">
-            <div class="panel-heading">
-              <h2 id="edit-week-heading">내 주간 시간표</h2>
-              <a class="text-link" href="timetable.html">친구와 공강 비교 →</a>
-            </div>
-            <div
-              class="table-scroll"
-              role="region"
-              aria-label="주간 시간표, 작은 화면에서는 좌우로 스크롤"
-              tabindex="0"
-            >
-              <table class="week-table">
-                <caption>
-                  눈송이의 주간 시간표
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">시간</th>
-                    <th scope="col">월요일</th>
-                    <th scope="col">화요일</th>
-                    <th scope="col">수요일</th>
-                    <th scope="col">목요일</th>
-                    <th scope="col">금요일</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">09–11</th>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td>—</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">11–13</th>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">13–15</th>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td>—</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">15–17</th>
-                    <td>—</td>
-                    <td class="free-time">만남 가능</td>
-                    <td>—</td>
-                    <td class="free-time">만남 가능</td>
-                    <td class="free-time">만남 가능</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">17–19</th>
-                    <td class="free-time">만남 가능</td>
-                    <td>—</td>
-                    <td class="free-time">만남 가능</td>
-                    <td class="free-time">만남 가능</td>
-                    <td class="free-time">만남 가능</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="table-note">
-              <span class="schedule-legend__item schedule-legend__item--free"
-                >만남 가능한 시간</span
-              ><span>현재 등록된 시간표예요.</span>
-            </p>
-          </section>
-
-          <div class="form-actions">
-            <div class="form-actions__buttons">
-              <a class="btn btn--sm" href="mypage.html">취소</a
-              ><a
-                class="btn btn--sm btn--primary btn--inline"
-                href="#profile-review"
-                >입력 내용 확인</a
-              >
-            </div>
-            <p id="save-note">
-              입력한 내용은 이 화면에서 확인할 수 있어요. 페이지를 벗어나면 기본
-              프로필이 표시돼요.
-            </p>
-          </div>
-        </div>
-        <section
-          class="panel feedback-panel"
-          id="profile-review"
-          tabindex="-1"
-          aria-labelledby="review-title"
-        >
-          <h2 id="review-title">프로필 입력 내용 확인</h2>
-          <p>
-            닉네임, 관심사, 자기소개와 선택한 사진의 파일명을 위에서 한 번 더
-            확인해 주세요.
-          </p>
           <p class="muted">
-            현재 화면의 입력 내용은 서버에 저장되지 않아요. 마이페이지에는 기본
-            프로필이 표시돼요.
+            시간표는
+            <a class="text-link" href="timetable.html#my-timetable"
+              >공강 비교 페이지</a
+            >에서 수정할 수 있어요.
           </p>
-          <div class="feedback-actions">
-            <a class="btn btn--sm" href="#profile-form">계속 수정하기</a
-            ><a class="btn btn--sm btn--primary btn--inline" href="mypage.html"
-              >마이페이지로</a
+          <div class="form-actions">
+            <button
+              type="submit"
+              id="profile-submit"
+              class="btn btn--primary btn--inline"
             >
+              프로필 저장</button
+            ><a href="mypage.html" class="btn">취소</a>
           </div>
-        </section>
+        </form>
       </main>
-
       <footer class="site-footer site-footer--compact">
-        <p>© 2026 SM TOWN. 모든 권리 보유.</p>
-        <p>SM TOWN 팀 | 대학 팀 프로젝트</p>
+        <p>2026 SM TOWN.</p>
+        <a href="notice.html">공지사항과 자주 묻는 질문</a>
       </footer>
     </div>
+    <script src="js/auth.js"></script>
+    <script src="js/community.js"></script>
+    <script src="js/profile-edit.js"></script>
   </body>
 </html>
 <!-- --------------------- -->

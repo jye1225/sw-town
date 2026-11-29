@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- ------- 예은 작업 부분 ------- -->
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="author" content="16팀 SM TOWN 이해인, 장예은, 조효원" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="모임에서 쓴 금액을 인원에 맞게 나눠 보세요."
+    />
+    <title>모임 정산 계산기 | SM TOWN</title>
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/group.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script src="js/theme.js"></script>
+  </head>
+  <body>
+    <div class="page page--content">
+      <header class="site-header site-header--compact">
+        <a href="index.html" class="logo">SM TOWN.</a>
+        <nav class="gnb gnb--compact">
+          <a href="index.html" class="gnb__link">HOME</a>
+          <a href="friend.html" class="gnb__link">FRIEND</a>
+          <a href="group.html" class="gnb__link is-active">GROUP</a>
+          <a href="calendar.html" class="gnb__link">CALENDAR</a>
+          <a href="trade.html" class="gnb__link">TRADE</a>
+          <a href="mypage.html" class="gnb__link">MY PAGE</a>
+          <a href="login.html" class="account-link" id="profile-btn">로그인</a>
+        </nav>
+      </header>
+      <main class="page-main member-main">
+        <header class="page-intro">
+          <div>
+            <h1>모임 정산 계산기</h1>
+            <p class="page-description">
+              모임에서 쓴 금액을 인원에 맞게 나눠 보세요.
+            </p>
+          </div>
+          <a href="group.html" id="settle-back" class="btn btn--sm"
+            >모임으로 돌아가기</a
+          >
+        </header>
+        <p id="login-hint" class="login-hint" hidden>
+          로그인하면 내 취향과 모임을 저장할 수 있어요.
+          <a href="login.html">로그인하기</a>
+        </p>
+        <p id="page-message" class="page-message" hidden></p>
+
+        <div class="settle-layout">
+          <form id="settle-form" class="panel member-form">
+            <h2 id="settle-group-name">함께 쓴 금액 나누기</h2>
+            <label class="field" for="settle-total"
+              >총금액(원)<input
+                type="number"
+                id="settle-total"
+                min="1"
+                max="1000000000"
+                step="1"
+                required
+                placeholder="예: 35000" /></label
+            ><label class="field" for="settle-count"
+              >인원(명)<input
+                type="number"
+                id="settle-count"
+                min="1"
+                max="30"
+                step="1"
+                value="2"
+                required /></label
+            ><label class="field" for="settle-mode"
+              >정산 방식<select id="settle-mode">
+                <option value="equal">균등 분배</option>
+                <option value="manual">참가자별 직접 입력</option>
+              </select></label
+            >
+            <div id="manual-amounts" class="manual-amounts"></div>
+            <p class="muted">
+              균등 분배의 나머지는 앞사람부터 1원씩 나눠 총금액을 맞춰요. 직접
+              입력은 참가자별 합계가 총금액과 같아야 해요.
+            </p>
+            <button class="btn btn--primary" type="submit">
+              정산 계산하기
+            </button>
+          </form>
+          <section id="settle-result" class="panel settle-result" hidden>
+            <h2>이렇게 나눠요</h2>
+            <p id="settle-summary"></p>
+            <ul id="settle-list"></ul>
+            <p class="muted">실제 송금 없이 정산 금액만 계산해요.</p>
+          </section>
+        </div>
+      </main>
+      <footer class="site-footer site-footer--compact">
+        <p>2026 SM TOWN.</p>
+        <a href="notice.html">공지사항과 자주 묻는 질문</a>
+      </footer>
+    </div>
+    <script src="js/auth.js"></script>
+    <script src="js/community.js"></script>
+    <script src="js/settle.js"></script>
+  </body>
+</html>
+<!-- --------------------- -->
