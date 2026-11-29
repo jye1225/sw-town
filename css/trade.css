@@ -61,7 +61,7 @@
 }
 
 .trade-form {
-  max-width: 640px;
+  max-width: 768px;
   margin-top: 24px;
   margin-left: auto;
   margin-right: auto;
@@ -75,13 +75,13 @@
   margin-top: 8px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .trade-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .trade-grid {
     grid-template-columns: 1fr;
   }

@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- ------- 예은 작업 부분 ------- -->
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="author" content="16팀 SM TOWN 이해인, 장예은, 조효원" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="모임 정보와 일정을 입력해 주세요." />
+    <title>소모임 만들기 | SM TOWN</title>
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/group.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script src="js/theme.js"></script>
+  </head>
+  <body>
+    <div class="page page--content">
+      <header class="site-header site-header--compact">
+        <a href="index.html" class="logo">SM TOWN.</a>
+        <nav class="gnb gnb--compact">
+          <a href="index.html" class="gnb__link">HOME</a>
+          <a href="friend.html" class="gnb__link">FRIEND</a>
+          <a href="group.html" class="gnb__link is-active">GROUP</a>
+          <a href="calendar.html" class="gnb__link">CALENDAR</a>
+          <a href="trade.html" class="gnb__link">TRADE</a>
+          <a href="mypage.html" class="gnb__link">MY PAGE</a>
+          <a href="login.html" class="account-link" id="profile-btn">로그인</a>
+        </nav>
+      </header>
+      <main class="page-main member-main">
+        <header class="page-intro">
+          <div>
+            <h1>소모임 만들기</h1>
+            <p class="page-description">모임 정보와 일정을 입력해 주세요.</p>
+          </div>
+          <a class="btn btn--sm" href="group.html">소모임 목록</a>
+        </header>
+        <p id="login-hint" class="login-hint" hidden>
+          로그인하면 내 취향과 모임을 저장할 수 있어요.
+          <a href="login.html">로그인하기</a>
+        </p>
+        <p id="page-message" class="page-message" hidden></p>
+
+        <form id="group-create-form" class="panel member-form">
+          <fieldset>
+            <legend>어떤 모임인가요?</legend>
+            <label class="field" for="group-name"
+              >모임 이름<input
+                id="group-name"
+                maxlength="40"
+                required
+                placeholder="예: 월요일 공강의 카페 산책"
+            /></label>
+            <label class="field" for="group-category"
+              >카테고리<select id="group-category" required>
+                <option value="">선택해 주세요</option>
+                <option>운동</option>
+                <option>독서</option>
+                <option>카페</option>
+                <option>문화</option>
+                <option>산책</option>
+              </select></label
+            >
+            <label class="field" for="group-introduction"
+              >모임 소개<textarea
+                id="group-introduction"
+                rows="5"
+                maxlength="600"
+                required
+                placeholder="어떤 활동을 하고 싶은지 편하게 소개해 주세요."
+              ></textarea>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>언제, 어디서 만날까요?</legend>
+            <div class="form-columns">
+              <label class="field" for="group-date"
+                >모임 날짜와 시간<input
+                  type="datetime-local"
+                  id="group-date"
+                  required
+              /></label>
+              <label class="field" for="group-deadline"
+                >모집 마감<input
+                  type="datetime-local"
+                  id="group-deadline"
+                  required
+              /></label>
+            </div>
+            <label class="field" for="group-place"
+              >만나는 장소<input
+                id="group-place"
+                maxlength="80"
+                required
+                placeholder="학교 안에서 찾기 쉬운 장소를 적어 주세요."
+            /></label>
+            <label class="field" for="group-capacity"
+              >정원(모임장 포함)<input
+                type="number"
+                id="group-capacity"
+                value="4"
+                min="2"
+                max="30"
+                step="1"
+                required
+            /></label>
+          </fieldset>
+          <p class="muted">
+            카테고리에 맞는 일러스트가 표시돼요. 만든 모임은 목록과 마이페이지에
+            함께 나타나요.
+          </p>
+          <div class="form-actions">
+            <button
+              class="btn btn--primary btn--inline"
+              id="create-submit"
+              type="submit"
+            >
+              모임 만들기</button
+            ><a href="group.html" class="btn">취소</a>
+          </div>
+        </form>
+      </main>
+      <footer class="site-footer site-footer--compact">
+        <p>2026 SM TOWN.</p>
+        <a href="notice.html">공지사항과 자주 묻는 질문</a>
+      </footer>
+    </div>
+    <script src="js/auth.js"></script>
+    <script src="js/community.js"></script>
+    <script src="js/group-create.js"></script>
+  </body>
+</html>
+<!-- --------------------- -->

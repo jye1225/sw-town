@@ -319,13 +319,13 @@ body:not(:has(.comparison-view:target)) .compare-tab[href="#with-flower"] {
   margin-top: 24px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .discovery {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .friend-item {
     padding: 16px;
     gap: 12px;
@@ -417,7 +417,7 @@ body:has(#with-spring:target) .state-skip[href="#with-spring"] {
   margin-top: 12px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .gnb--compact {
     flex-wrap: wrap;
   }

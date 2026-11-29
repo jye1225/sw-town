@@ -1,449 +1,199 @@
 /* ------- 예은 작업 부분 ------- */
-
-.group-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 28px;
-  border: 0;
+.group-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 20px;
+  margin-bottom: 24px;
 }
-
-.group-filter {
-  position: relative;
-  cursor: pointer;
+.list-count {
+  margin: 16px 0 20px;
+  color: var(--color-muted);
 }
-
-.group-filter input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.group-filter span {
-  display: block;
-  padding: 9px 17px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-text-sub);
-  font-size: 14px;
-}
-
-.group-filter input:checked + span {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-surface);
-  font-weight: 600;
-}
-
-.group-filter input:focus-visible + span {
-  outline: 3px solid var(--color-brand);
-  outline-offset: 4px;
-}
-
 .group-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
-
-/* 라디오 버튼 선택에 따라 해당 카테고리 카드만 표시합니다. */
-.group-browser:has(#category-sports:checked)
-  .group-card:not([data-category="sports"]),
-.group-browser:has(#category-reading:checked)
-  .group-card:not([data-category="reading"]),
-.group-browser:has(#category-cafe:checked)
-  .group-card:not([data-category="cafe"]),
-.group-browser:has(#category-culture:checked)
-  .group-card:not([data-category="culture"]),
-.group-browser:has(#category-walk:checked)
-  .group-card:not([data-category="walk"]) {
-  display: none;
-}
-
-.group-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface);
-  transition:
-    border-color 0.2s,
-    transform 0.2s;
-}
-
-.group-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-olive-line);
-}
-
-.group-card__image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  border-bottom: 1px solid var(--color-border);
-  object-fit: cover;
-}
-
-.group-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px;
-}
-
-.group-card__meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-}
-
-.group-card__category {
-  color: var(--color-brand);
-  font-weight: 600;
-}
-
-.group-card__status {
-  color: var(--color-olive);
-}
-
-.group-card h2 {
-  font-size: 18px;
-  letter-spacing: -0.04em;
-}
-
-.group-card__description {
-  color: var(--color-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.group-card__info {
-  display: grid;
-  gap: 5px;
-  color: var(--color-text-sub);
-  font-size: 12px;
-}
-
-.group-card__info > span {
+.detail-title {
   display: flex;
   align-items: center;
-  gap: 7px;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
 }
-
-.group-card__info .icon {
-  width: 14px;
-  height: 14px;
+.detail-title h2 {
+  font-size: 30px;
 }
-
-.group-card__footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--color-border);
-  font-size: 12px;
-}
-
-.group-card__footer strong {
-  color: var(--color-olive);
-}
-
-.group-card__footer span:last-child {
-  color: var(--color-brand);
-}
-
-.group-bottom-note {
-  margin-top: 28px;
-  padding: 16px 20px;
-  border-radius: 8px;
-  background: var(--color-surface-strong);
-  color: var(--color-text-sub);
-  font-size: 12px;
-  text-align: center;
-}
-
-/* 한 상세 HTML에서 주소의 #값에 맞는 모임을 보여 줍니다. */
-.group-view {
-  display: none;
-}
-
-.group-view--default {
-  display: block;
-}
-
-/* 상세 주소를 유지하면서 키보드 사용자가 본문으로 건너뛸 수 있게 합니다. */
-.detail-skip {
-  display: none;
-}
-
-.detail-skip--baseball {
-  display: block;
-}
-
-body:has(.group-view:target) .detail-skip {
-  display: none;
-}
-
-body:has(#baseball:target) .detail-skip--baseball,
-body:has(#reading:target) .detail-skip--reading,
-body:has(#cafe:target) .detail-skip--cafe,
-body:has(#exhibition:target) .detail-skip--exhibition,
-body:has(#photo:target) .detail-skip--photo,
-body:has(#walk:target) .detail-skip--walk {
-  display: block;
-}
-
-.group-detail-page:has(.group-view:target) .group-view {
-  display: none;
-}
-
-.group-detail-page:has(.group-view:target) .group-view:target {
-  display: block;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 28px;
-  color: var(--color-text-sub);
-  font-size: 12px;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
-.detail-heading {
-  margin-bottom: 26px;
-}
-
-.detail-heading .tags {
-  margin-bottom: 14px;
-}
-
-.detail-heading h1 {
-  margin-bottom: 10px;
-  font-size: clamp(27px, 3vw, 36px);
-  letter-spacing: -0.05em;
-}
-
-.detail-heading p {
-  color: var(--color-muted);
-  font-size: 14px;
-}
-
 .detail-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
-  align-items: start;
   gap: 26px;
+  align-items: start;
 }
-
-.detail-content {
+.detail-content,
+.detail-sidebar {
   display: grid;
   min-width: 0;
   gap: 20px;
 }
-
 .detail-cover {
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--color-border);
   border-radius: 12px;
-  object-fit: cover;
 }
-
 .detail-introduction {
-  margin-block: 16px 20px;
-  color: var(--color-text-sub);
-  font-size: 14px;
-  line-height: 1.9;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
 }
-
-.member-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 20px;
-  list-style: none;
-}
-
-.member {
-  min-width: 64px;
-  text-align: center;
-}
-
-.member__avatar {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  margin: 0 auto 8px;
-  border: 1px solid var(--color-olive-border);
-  border-radius: 50%;
-  background: var(--color-olive-light);
-  color: var(--color-olive-dark);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.member:nth-child(2n) .member__avatar {
-  border-color: var(--color-warm-border);
-  background: var(--color-warm-light);
-  color: var(--color-warm-dark);
-}
-
-.member strong {
-  display: block;
-  font-size: 12px;
-}
-
-.member small {
-  color: var(--color-muted);
-  font-size: 12px;
-}
-
-.detail-sidebar {
-  display: grid;
-  gap: 16px;
-}
-
-.meeting-facts {
-  display: grid;
-  gap: 20px;
-  margin-block: 24px;
-}
-
-.meeting-facts dt {
-  margin-bottom: 5px;
-  color: var(--color-muted);
-  font-size: 12px;
-}
-
-.meeting-facts dd {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.7;
-}
-
 .detail-sidebar .btn {
   width: 100%;
+  margin-top: 12px;
 }
-
-.meeting-guide {
-  padding: 20px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-surface-strong);
+.meeting-facts {
+  margin-top: 20px;
 }
-
-.meeting-guide summary {
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
+.meeting-facts dt {
+  margin-top: 18px;
+  color: var(--color-muted);
 }
-
-.meeting-guide ul {
-  display: grid;
-  gap: 8px;
-  margin-top: 14px;
-  padding-left: 16px;
-  color: var(--color-text-sub);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-@media (max-width: 1100px) {
-  .group-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .detail-layout {
-    grid-template-columns: minmax(0, 1fr) 260px;
-    gap: 20px;
-  }
-}
-
-@media (max-width: 800px) {
-  .detail-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .detail-sidebar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-}
-
-@media (max-width: 640px) {
-  .group-grid,
-  .detail-sidebar {
-    grid-template-columns: 1fr;
-  }
-
-  .group-filters {
-    gap: 6px;
-    margin-bottom: 22px;
-  }
-
-  .group-filter span {
-    padding: 8px 13px;
-    font-size: 12px;
-  }
-
-  .group-card__body {
-    padding: 20px;
-  }
-
-  .group-card__image {
-    aspect-ratio: 16 / 9;
-  }
-
-  .member-list {
-    gap: 14px;
-  }
-}
-
-/* 참여 신청: 체크박스 상태에 따라 버튼 문구, 인원, 멤버 목록이 함께 바뀝니다. */
-.group-view:not(:has(.join__toggle:checked)) .when-joined,
-.group-view:has(.join__toggle:checked) .when-not-joined {
-  display: none;
-}
-.join__btn {
+.meeting-facts dd {
   margin-top: 4px;
+  font-size: 18px;
 }
-.join__toggle:checked + .join__btn {
-  border-color: var(--color-active-border);
+.countdown {
+  margin: 16px 0;
+  padding: 10px;
+  border-radius: 8px;
   background: var(--color-active);
   color: var(--color-text);
 }
-.join__toggle:checked + .join__btn:hover {
-  background: var(--color-active-hover);
+.member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  list-style: none;
+  margin-top: 16px;
 }
-.join__toggle:focus-visible + .join__btn {
-  outline: 3px solid var(--color-brand);
-  outline-offset: 4px;
+.member {
+  width: 74px;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
-.join__body {
+.member-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: var(--color-olive-light);
+  color: var(--color-olive-dark);
+  font-size: 22px;
+  overflow: hidden;
+}
+.member-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.member strong {
+  font-size: 16px;
+}
+.supplies-list {
   display: grid;
   gap: 12px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-border);
-  font-size: 14px;
-  line-height: 1.8;
+  margin-top: 18px;
 }
-.join__body h3 {
-  font-size: 15px;
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.comment-list {
+  list-style: none;
+  margin-top: 20px;
+}
+.comment-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.comment-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+.comment-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.comment-form .btn {
+  justify-self: start;
+}
+.meeting-guide summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.meeting-guide p {
+  margin: 16px 0;
+}
+.settle-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 24px;
+}
+.settle-result h2,
+.settle-result p {
+  margin-bottom: 18px;
+}
+.settle-result ul {
+  list-style: none;
+}
+.settle-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.manual-amounts {
+  display: grid;
+  gap: 12px;
+}
+@media (max-width: 1024px) {
+  .group-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+}
+@media (max-width: 768px) {
+  .detail-layout,
+  .settle-layout {
+    grid-template-columns: 1fr;
+  }
+  .group-toolbar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .group-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .detail-title h2 {
+    font-size: 26px;
+  }
+  .group-card__body {
+    padding: 18px;
+  }
+  .member-list {
+    gap: 12px;
+  }
 }
 /* --------------------- */
