@@ -1,14 +1,13 @@
 /* ------- 해인 작업 부분 ------- */
 
-/* 폰트 */
+/* 폰트 (6주 @font-face) */
 @font-face {
   font-family: "IsYun";
   src: url("../src/fonts/LeeSeoyun.woff") format("woff");
   font-weight: normal;
-  font-display: swap;
 }
 
-/* 전역 변수 */
+/* 전역 변수: 팀원 CSS가 var()로 사용하고 있어서 남겨 둡니다. 해인 작업 CSS는 색상 값을 직접 적습니다. */
 :root {
   /* 기본 색상 */
   --color-bg: #edeae5;
@@ -64,9 +63,7 @@
 }
 
 /* 기본 스타일 */
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -74,12 +71,10 @@
 
 body {
   min-height: 100vh;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-base);
+  background-color: #edeae5;
+  color: #2f2f30;
+  font-family: "IsYun", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -93,8 +88,11 @@ img {
 }
 
 button,
-input {
-  font: inherit;
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
   color: inherit;
 }
 
@@ -103,25 +101,24 @@ input {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: var(--page-width);
+  max-width: 1440px;
   min-height: 100vh;
   margin: 0 auto;
-  background: var(--color-bg);
+  background-color: #edeae5;
 }
 
 .page-main {
-  flex: 1;
+  flex-grow: 1;
 }
 
-/* 헤더 */
+/* 헤더: 좌우 여백은 화면 너비의 7%입니다. */
 .site-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-shrink: 0;
   height: 88px;
-  padding: 0 var(--page-gutter);
-  border-bottom: 1px solid var(--color-border);
+  padding: 0 7%;
+  border-bottom: 1px solid #dcd8d0;
 }
 
 .site-header--center {
@@ -131,14 +128,13 @@ input {
 .logo {
   font-size: 28px;
   font-weight: 700;
-  color: var(--color-brand);
+  color: #855936;
 }
 
 /* 네비게이션 */
 .gnb {
   display: flex;
   align-items: center;
-  gap: 14px;
 }
 
 .gnb__link {
@@ -146,18 +142,18 @@ input {
   align-items: center;
   height: 44px;
   padding: 0 20px;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   font-size: 15px;
   font-weight: 500;
   transition: background-color 0.2s;
 }
 
 .gnb__link:hover {
-  background: var(--color-surface);
+  background-color: #f8f6f2;
 }
 
 .gnb__link.is-active {
-  background: var(--color-active);
+  background-color: #dbddbd;
   font-weight: 700;
 }
 
@@ -167,9 +163,9 @@ input {
   align-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--color-border);
+  border: 1px solid #dcd8d0;
   border-radius: 50%;
-  background: var(--color-surface);
+  background-color: #f8f6f2;
 }
 
 .profile-btn svg {
@@ -182,12 +178,11 @@ input {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-shrink: 0;
   height: 100px;
-  padding: 0 var(--page-gutter);
-  border-top: 1px solid var(--color-border);
+  padding: 0 7%;
+  border-top: 1px solid #dcd8d0;
   font-size: 14px;
-  color: var(--color-text-sub);
+  color: #635936;
 }
 
 /* 버튼 */
@@ -197,21 +192,53 @@ input {
   align-items: center;
   height: 48px;
   padding: 0 22px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  border: 1px solid #dcd8d0;
+  border-radius: 8px;
+  background-color: #f8f6f2;
   font-size: 16px;
   font-weight: 700;
-  cursor: pointer;
 }
 
 .btn--primary {
   width: 100%;
-  background: var(--color-primary);
-  color: var(--color-bg);
+  background-color: #35454e;
+  color: #edeae5;
 }
 
-/* 스크린 리더 전용 텍스트 */
+/* 카테고리 칩 버튼: 메인, 핫플레이스, 공지사항, 기록 작성에서 같이 사용합니다. */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.chip {
+  margin: 0 8px 8px 0;
+  padding: 6px 16px;
+  border: 1px solid #dcd8d0;
+  border-radius: 999px;
+  background-color: #f8f6f2;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.chip:hover {
+  background-color: #e8e5dd;
+}
+
+.chip--active {
+  border-color: #c4c9a4;
+  background-color: #dbddbd;
+  font-weight: 700;
+}
+
+/* 입력 오류 안내: 처음에는 숨기고, 오류가 있으면 JS가 보여 줍니다. */
+.form-error {
+  display: none;
+  color: #8d534d;
+  font-size: 14px;
+}
+
+/* 스크린 리더 전용 텍스트: 친구 찾기, 소모임 상세에서 사용 중이라 남겨 둡니다. */
 .sr-only {
   position: absolute;
   width: 1px;

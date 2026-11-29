@@ -20,12 +20,8 @@
         <a href="index.html" class="logo">SM TOWN.</a>
       </header>
 
-      <main id="main-content" class="page-main auth">
-        <form
-          class="auth__box"
-          action="signup.html#signup-complete"
-          method="get"
-        >
+      <div id="main-content" class="page-main auth">
+        <form class="auth__box" id="signup-form">
           <div class="auth__head">
             <h1 class="auth__title">회원가입</h1>
             <p class="auth__desc">새로운 친구와 나만의 순간을 시작해요.</p>
@@ -38,7 +34,6 @@
               id="email"
               class="form-field__input"
               placeholder="이메일을 입력해 주세요"
-              autocomplete="email"
               required
             />
           </div>
@@ -50,8 +45,6 @@
               id="password"
               class="form-field__input"
               placeholder="8자 이상 입력해 주세요"
-              minlength="8"
-              autocomplete="new-password"
               required
             />
           </div>
@@ -65,9 +58,6 @@
               id="password-confirm"
               class="form-field__input"
               placeholder="비밀번호를 한 번 더 입력해 주세요"
-              minlength="8"
-              autocomplete="new-password"
-              aria-describedby="password-confirm-hint"
               required
             />
             <p class="form-field__hint" id="password-confirm-hint">
@@ -86,6 +76,8 @@
             />
           </div>
 
+          <p class="form-error" id="signup-error"></p>
+
           <button type="submit" class="btn btn--primary">회원가입</button>
 
           <p class="auth__switch">
@@ -93,12 +85,7 @@
           </p>
         </form>
 
-        <section
-          class="auth__box auth-complete"
-          id="signup-complete"
-          tabindex="-1"
-          aria-labelledby="signup-complete-title"
-        >
+        <section class="auth__box auth-complete" id="signup-complete">
           <img
             class="auth-complete__img"
             src="images/profile/snow-avatar.svg"
@@ -119,13 +106,19 @@
           >
           <a href="index.html" class="btn">홈으로 가기</a>
         </section>
-      </main>
+      </div>
 
       <footer class="site-footer site-footer--compact">
         <p>© 2026 SM TOWN. 모든 권리 보유.</p>
-        <p>SM TOWN 팀 | 대학 팀 프로젝트</p>
+        <p>
+          <a href="about.html">서비스 소개</a> ·
+          <a href="notice.html">공지사항</a> · SM TOWN 팀 | 대학 팀 프로젝트
+        </p>
       </footer>
     </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/signup.js"></script>
   </body>
 </html>
 <!-- --------------------- -->

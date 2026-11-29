@@ -1,0 +1,149 @@
+{
+  "records": [
+    {
+      "id": "r1",
+      "date": "2026-09-18",
+      "title": "카페에서 나눈 첫 인사",
+      "place": "카페 SNOW",
+      "friends": [
+        "꽃송이"
+      ],
+      "memo": "새 학기 이야기를 나누며 서로의 취향을 알아갔어요.",
+      "photo": "images/memory/meeting-photo-02.png"
+    },
+    {
+      "id": "r2",
+      "date": "2026-09-25",
+      "title": "가을 산책",
+      "place": "효창공원",
+      "friends": [
+        "달송이"
+      ],
+      "memo": "조금 선선해진 길을 걸으며 사진을 남겼어요.",
+      "photo": "images/memory/meeting-photo-03.png"
+    },
+    {
+      "id": "r3",
+      "date": "2026-10-03",
+      "title": "보드게임 한 판",
+      "place": "보드게임이 있는 북카페",
+      "friends": [
+        "봄송이"
+      ],
+      "memo": "새로운 게임 규칙을 함께 익혔어요.",
+      "photo": "images/memory/meeting-photo-01.png"
+    },
+    {
+      "id": "r4",
+      "date": "2026-10-03",
+      "title": "게임 후 디저트",
+      "place": "카페 SNOW",
+      "friends": [
+        "봄송이"
+      ],
+      "memo": "재미있었던 순간을 다시 이야기했어요.",
+      "photo": "images/memory/meeting-photo-02.png"
+    },
+    {
+      "id": "r5",
+      "date": "2026-10-03",
+      "title": "다음 모임 약속",
+      "place": "학교 앞",
+      "friends": [
+        "봄송이"
+      ],
+      "memo": "다음에는 다른 친구들도 함께 만나기로 했어요.",
+      "photo": "images/memory/meeting-photo-05.png"
+    },
+    {
+      "id": "r6",
+      "date": "2026-10-10",
+      "title": "카페 SNOW",
+      "place": "카페 SNOW",
+      "friends": [
+        "꽃송이"
+      ],
+      "memo": "카페 분위기 너무 좋았다. 함께한 시간이 오래 기억에 남을 것 같아요.",
+      "photo": "images/memory/meeting-photo-02.png"
+    },
+    {
+      "id": "r7",
+      "date": "2026-10-14",
+      "title": "가을 산책",
+      "place": "이촌 한강공원",
+      "friends": [
+        "달송이"
+      ],
+      "memo": "노을을 보며 천천히 걸었어요.",
+      "photo": "images/memory/meeting-photo-03.png"
+    },
+    {
+      "id": "r8",
+      "date": "2026-10-15",
+      "title": "공강의 작은 피크닉",
+      "place": "교내 벤치",
+      "friends": [
+        "별송이"
+      ],
+      "memo": "수업 사이 잠깐의 여유를 나눴어요.",
+      "photo": "images/memory/meeting-photo-04.png"
+    },
+    {
+      "id": "r9",
+      "date": "2026-10-15",
+      "title": "노래 추천",
+      "place": "교내 벤치",
+      "friends": [
+        "별송이"
+      ],
+      "memo": "요즘 자주 듣는 노래를 서로 추천했어요.",
+      "photo": "images/memory/meeting-photo-02.png"
+    },
+    {
+      "id": "r10",
+      "date": "2026-10-18",
+      "title": "보드게임 모임",
+      "place": "보드게임이 있는 북카페",
+      "friends": [
+        "봄송이",
+        "꽃송이"
+      ],
+      "memo": "웃음이 끊이지 않았던 오후였어요.",
+      "photo": "images/memory/meeting-photo-05.png"
+    },
+    {
+      "id": "r11",
+      "date": "2026-10-18",
+      "title": "함께 먹은 저녁",
+      "place": "청파동 파스타집",
+      "friends": [
+        "봄송이",
+        "꽃송이"
+      ],
+      "memo": "다음 만남도 기대돼요.",
+      "photo": "images/memory/meeting-photo-01.png"
+    },
+    {
+      "id": "r12",
+      "date": "2026-11-06",
+      "title": "책 이야기",
+      "place": "학교 근처 북카페",
+      "friends": [
+        "별송이"
+      ],
+      "memo": "마음에 남은 책 속 문장을 나눴어요.",
+      "photo": "images/memory/meeting-photo-04.png"
+    },
+    {
+      "id": "r13",
+      "date": "2026-11-13",
+      "title": "가을의 마지막 산책",
+      "place": "효창공원",
+      "friends": [
+        "달송이"
+      ],
+      "memo": "낙엽이 쌓인 길에서 사진을 남겼어요.",
+      "photo": "images/memory/meeting-photo-03.png"
+    }
+  ]
+}

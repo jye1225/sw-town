@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- ------- 해인 작업 부분 ------- -->
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="author" content="16팀 SM TOWN · 이해인, 장예은, 조효원" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="핫플레이스 · 눈송이들의 취향이 만나는 곳, SM TOWN"
+    />
+    <title>핫플레이스 | SM TOWN</title>
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">본문으로 바로 가기</a>
+    <div class="page page--content">
+      <header class="site-header site-header--compact">
+        <a href="index.html" class="logo">SM TOWN.</a>
+        <!-- ------- 예은 작업 부분: GROUP / MY PAGE 메뉴 링크 연결 ------- -->
+        <nav class="gnb gnb--compact">
+          <a href="index.html" class="gnb__link">HOME</a>
+          <a href="friend.html" class="gnb__link">FRIEND</a>
+          <a href="group.html" class="gnb__link">GROUP</a>
+          <a href="calendar.html" class="gnb__link">CALENDAR</a>
+          <a href="mypage.html" class="gnb__link">MY PAGE</a>
+          <a href="login.html" class="profile-btn" id="profile-btn">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+            </svg>
+          </a>
+        </nav>
+        <!-- --------------------- -->
+      </header>
+
+      <!-- ------- 해인 작업 부분: 본문 ------- -->
+      <div id="main-content" class="page-main page-main--padded hotplace-page">
+        <header class="page-intro">
+          <div>
+            <p class="eyebrow">HOT PLACE</p>
+            <h1>눈송이들의 핫플레이스</h1>
+            <p class="page-description">
+              만남 기록에 가장 많이 남은 장소 순서예요. 내가 남긴 기록도 함께
+              반영돼요.
+            </p>
+          </div>
+        </header>
+
+        <div class="hotplace-toolbar">
+          <div class="chip-list" id="place-tabs">
+            <button type="button" class="chip chip--active" value="전체">
+              전체
+            </button>
+            <button type="button" class="chip" value="맛집">맛집</button>
+            <button type="button" class="chip" value="카페">카페</button>
+            <button type="button" class="chip" value="놀거리">
+              놀거리
+            </button>
+          </div>
+          <input
+            type="search"
+            id="place-search"
+            class="hotplace-search"
+            placeholder="장소 이름 검색"
+          />
+        </div>
+
+        <!-- hotplace.js가 places.json과 만남 기록으로 순위를 계산해 채웁니다. -->
+        <ol class="hotplace-list" id="hotplace-list"></ol>
+      </div>
+
+      <footer class="site-footer site-footer--compact">
+        <p>© 2026 SM TOWN. 모든 권리 보유.</p>
+        <p>
+          <a href="about.html">서비스 소개</a> ·
+          <a href="notice.html">공지사항</a> · SM TOWN 팀 | 대학 팀 프로젝트
+        </p>
+      </footer>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/records.js"></script>
+    <script src="js/hotplace.js"></script>
+  </body>
+</html>
+<!-- --------------------- -->
