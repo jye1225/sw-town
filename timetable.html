@@ -4,22 +4,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="16팀 SM TOWN · 이해인, 장예은, 조효원" />
-    <meta
-      name="description"
-      content="친구와 공강 맞추기 · 눈송이들의 취향이 만나는 곳, SM TOWN"
-    />
+    <meta name="author" content="16팀 SM TOWN 이해인, 장예은, 조효원" />
+    <meta name="description" content="친구와 공강 맞추기 눈송이들의 취향이 만나는 곳, SM TOWN" />
     <title>친구와 공강 맞추기 | SM TOWN</title>
     <link rel="stylesheet" href="css/common.css" />
     <link rel="stylesheet" href="css/friend.css" />
   </head>
   <body>
-    <a class="skip-link state-skip state-skip--default" href="#with-flower"
-      >본문으로 바로 가기</a
-    >
+    <a class="skip-link state-skip state-skip--default" href="#with-flower">본문으로 바로 가기</a>
     <a class="skip-link state-skip" href="#with-star">본문으로 바로 가기</a>
     <a class="skip-link state-skip" href="#with-moon">본문으로 바로 가기</a>
     <a class="skip-link state-skip" href="#with-spring">본문으로 바로 가기</a>
+
     <div class="page page--content">
       <header class="site-header site-header--compact">
         <a href="index.html" class="logo">SM TOWN.</a>
@@ -28,9 +24,8 @@
           <a href="friend.html" class="gnb__link">FRIEND</a>
           <a href="group.html" class="gnb__link">GROUP</a>
           <a href="calendar.html" class="gnb__link">CALENDAR</a>
-          <a href="mypage.html" class="gnb__link is-active" aria-current="page"
-            >MY PAGE</a
-          >
+          <a href="trade.html" class="gnb__link">TRADE</a>
+          <a href="mypage.html" class="gnb__link is-active" aria-current="page">MY PAGE</a>
           <a href="login.html" class="profile-btn" aria-label="로그인">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="8" r="4" />
@@ -39,528 +34,443 @@
           </a>
         </nav>
       </header>
+
       <main id="main-content" class="page-main page-main--padded">
         <header class="page-intro">
           <div>
-            <p class="eyebrow">FIND OUR FREE TIME</p>
             <h1>친구와 공강 맞추기</h1>
-            <p class="page-description">
-              내 주간 시간표와 친구의 만남 가능한 시간을 비교해요.
-            </p>
+            <p class="page-description">내 주간 시간표와 친구의 만남 가능한 시간을 비교해요.</p>
           </div>
           <span class="tag tag--olive">2026년 2학기</span>
         </header>
+
+        <p class="timetable-edit-link">
+          <a class="btn btn--sm" href="#my-timetable">내 시간표 수정</a>
+        </p>
+
         <nav class="tabs" aria-label="비교할 친구 선택">
-          <a class="tab compare-tab" href="#with-flower">꽃송이</a
-          ><a class="tab compare-tab" href="#with-star">별송이</a
-          ><a class="tab compare-tab" href="#with-moon">달송이</a
-          ><a class="tab compare-tab" href="#with-spring">봄송이</a>
+          <a class="tab compare-tab" href="#with-flower">꽃송이</a>
+          <a class="tab compare-tab" href="#with-star">별송이</a>
+          <a class="tab compare-tab" href="#with-moon">달송이</a>
+          <a class="tab compare-tab" href="#with-spring">봄송이</a>
         </nav>
+
         <div class="comparison-browser">
-          <section
-            class="panel comparison-view comparison-view--default"
-            id="with-flower"
-            tabindex="-1"
-            aria-labelledby="compare-flower"
-          >
+          <section class="panel comparison-view comparison-view--default" id="with-flower"
+            tabindex="-1" aria-labelledby="compare-flower">
             <div class="panel-heading">
               <h2 id="compare-flower">눈송이 × 꽃송이</h2>
               <span class="tag tag--olive">함께 만날 시간 5칸</span>
             </div>
-            <div
-              class="table-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="꽃송이와 공강 비교 시간표, 좌우 스크롤 가능"
-            >
+            <div class="table-scroll" tabindex="0" role="region"
+              aria-label="꽃송이와 공강 비교 시간표, 좌우 스크롤 가능">
               <table class="week-table comparison-table">
-                <caption>
-                  내 수업과 만남 가능한 시간 중 꽃송이와 겹치는 시간을
-                  표시합니다.
-                </caption>
+                <caption>내 수업과 만남 가능한 시간 중 꽃송이와 겹치는 시간을 표시합니다.</caption>
                 <thead>
                   <tr>
-                    <th scope="col">시간</th>
-                    <th scope="col">월요일</th>
-                    <th scope="col">화요일</th>
-                    <th scope="col">수요일</th>
-                    <th scope="col">목요일</th>
-                    <th scope="col">금요일</th>
+                    <th scope="col">시간</th><th scope="col">월요일</th><th scope="col">화요일</th>
+                    <th scope="col">수요일</th><th scope="col">목요일</th><th scope="col">금요일</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">09–11</th>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td>—</td>
+                    <td class="course course--soft">대학의 이해</td><td>—</td>
+                    <td class="course course--soft">대학의 이해</td><td>—</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">11–13</th>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
+                    <td>—</td><td class="course course--warm">영어회화</td>
+                    <td>—</td><td class="course course--warm">영어회화</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">13–15</th>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td>—</td>
+                    <td class="course">교양 수업</td><td>—</td>
+                    <td class="course">교양 수업</td><td>—</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">15–17</th>
-                    <td>—</td>
-                    <td class="shared-time">함께 가능</td>
-                    <td>—</td>
-                    <td class="shared-time">함께 가능</td>
-                    <td class="shared-time">함께 가능</td>
+                    <td>—</td><td class="shared-time">함께 가능</td><td>—</td>
+                    <td class="shared-time">함께 가능</td><td class="shared-time">함께 가능</td>
                   </tr>
                   <tr>
                     <th scope="row">17–19</th>
-                    <td class="shared-time">함께 가능</td>
-                    <td>—</td>
-                    <td class="shared-time">함께 가능</td>
-                    <td class="free-time">나만 가능</td>
-                    <td class="free-time">나만 가능</td>
+                    <td class="shared-time">함께 가능</td><td>—</td><td class="shared-time">함께 가능</td>
+                    <td class="free-time">나만 가능</td><td class="free-time">나만 가능</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <ul class="schedule-legend" aria-label="시간표 범례">
-              <li class="schedule-legend__item schedule-legend__item--shared">
-                함께 만남 가능
-              </li>
-              <li class="schedule-legend__item schedule-legend__item--free">
-                나만 만남 가능
-              </li>
-              <li class="schedule-legend__item schedule-legend__item--course">
-                수업
-              </li>
+              <li class="schedule-legend__item schedule-legend__item--shared">함께 만남 가능</li>
+              <li class="schedule-legend__item schedule-legend__item--free">나만 만남 가능</li>
+              <li class="schedule-legend__item schedule-legend__item--course">수업</li>
             </ul>
             <div class="shared-slots">
               <h3>이 시간에 만나요</h3>
               <ul>
-                <li>
-                  <strong>월요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>화요일 15–17시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>수요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>목요일 15–17시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>금요일 15–17시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
+                <li><strong>월요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>화요일 15–17시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>수요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>목요일 15–17시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>금요일 15–17시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
               </ul>
             </div>
-            <p class="table-note">
-              만남 가능한 시간은 서로의 일정에 맞춰 다시 확인해 주세요.
-            </p>
-            <a class="text-link" href="friend-profile.html#flower"
-              >꽃송이 프로필 보기 →</a
-            >
+            <p class="table-note">만남 가능한 시간은 서로의 일정에 맞춰 다시 확인해 주세요.</p>
+            <a class="text-link" href="friend-profile.html#flower">꽃송이 프로필 보기 →</a>
           </section>
-          <section
-            class="panel comparison-view"
-            id="with-star"
-            tabindex="-1"
-            aria-labelledby="compare-star"
-          >
+
+          <section class="panel comparison-view" id="with-star" tabindex="-1" aria-labelledby="compare-star">
             <div class="panel-heading">
               <h2 id="compare-star">눈송이 × 별송이</h2>
               <span class="tag tag--olive">함께 만날 시간 4칸</span>
             </div>
-            <div
-              class="table-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="별송이와 공강 비교 시간표, 좌우 스크롤 가능"
-            >
+            <div class="table-scroll" tabindex="0" role="region"
+              aria-label="별송이와 공강 비교 시간표, 좌우 스크롤 가능">
               <table class="week-table comparison-table">
-                <caption>
-                  내 수업과 만남 가능한 시간 중 별송이와 겹치는 시간을
-                  표시합니다.
-                </caption>
+                <caption>내 수업과 만남 가능한 시간 중 별송이와 겹치는 시간을 표시합니다.</caption>
                 <thead>
                   <tr>
-                    <th scope="col">시간</th>
-                    <th scope="col">월요일</th>
-                    <th scope="col">화요일</th>
-                    <th scope="col">수요일</th>
-                    <th scope="col">목요일</th>
-                    <th scope="col">금요일</th>
+                    <th scope="col">시간</th><th scope="col">월요일</th><th scope="col">화요일</th>
+                    <th scope="col">수요일</th><th scope="col">목요일</th><th scope="col">금요일</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">09–11</th>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td>—</td>
+                    <td class="course course--soft">대학의 이해</td><td>—</td>
+                    <td class="course course--soft">대학의 이해</td><td>—</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">11–13</th>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
+                    <td>—</td><td class="course course--warm">영어회화</td>
+                    <td>—</td><td class="course course--warm">영어회화</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">13–15</th>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td>—</td>
+                    <td class="course">교양 수업</td><td>—</td>
+                    <td class="course">교양 수업</td><td>—</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">15–17</th>
-                    <td>—</td>
-                    <td class="shared-time">함께 가능</td>
-                    <td>—</td>
-                    <td class="free-time">나만 가능</td>
-                    <td class="free-time">나만 가능</td>
+                    <td>—</td><td class="shared-time">함께 가능</td><td>—</td>
+                    <td class="free-time">나만 가능</td><td class="free-time">나만 가능</td>
                   </tr>
                   <tr>
                     <th scope="row">17–19</th>
-                    <td class="shared-time">함께 가능</td>
-                    <td>—</td>
-                    <td class="free-time">나만 가능</td>
-                    <td class="shared-time">함께 가능</td>
-                    <td class="shared-time">함께 가능</td>
+                    <td class="shared-time">함께 가능</td><td>—</td><td class="free-time">나만 가능</td>
+                    <td class="shared-time">함께 가능</td><td class="shared-time">함께 가능</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <ul class="schedule-legend" aria-label="시간표 범례">
-              <li class="schedule-legend__item schedule-legend__item--shared">
-                함께 만남 가능
-              </li>
-              <li class="schedule-legend__item schedule-legend__item--free">
-                나만 만남 가능
-              </li>
-              <li class="schedule-legend__item schedule-legend__item--course">
-                수업
-              </li>
+              <li class="schedule-legend__item schedule-legend__item--shared">함께 만남 가능</li>
+              <li class="schedule-legend__item schedule-legend__item--free">나만 만남 가능</li>
+              <li class="schedule-legend__item schedule-legend__item--course">수업</li>
             </ul>
             <div class="shared-slots">
               <h3>이 시간에 만나요</h3>
               <ul>
-                <li>
-                  <strong>월요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>화요일 15–17시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>목요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>금요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
+                <li><strong>월요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>화요일 15–17시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>목요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>금요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
               </ul>
             </div>
-            <p class="table-note">
-              만남 가능한 시간은 서로의 일정에 맞춰 다시 확인해 주세요.
-            </p>
-            <a class="text-link" href="friend-profile.html#star"
-              >별송이 프로필 보기 →</a
-            >
+            <p class="table-note">만남 가능한 시간은 서로의 일정에 맞춰 다시 확인해 주세요.</p>
+            <a class="text-link" href="friend-profile.html#star">별송이 프로필 보기 →</a>
           </section>
-          <section
-            class="panel comparison-view"
-            id="with-moon"
-            tabindex="-1"
-            aria-labelledby="compare-moon"
-          >
+
+          <section class="panel comparison-view" id="with-moon" tabindex="-1" aria-labelledby="compare-moon">
             <div class="panel-heading">
               <h2 id="compare-moon">눈송이 × 달송이</h2>
               <span class="tag tag--olive">함께 만날 시간 4칸</span>
             </div>
-            <div
-              class="table-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="달송이와 공강 비교 시간표, 좌우 스크롤 가능"
-            >
+            <div class="table-scroll" tabindex="0" role="region"
+              aria-label="달송이와 공강 비교 시간표, 좌우 스크롤 가능">
               <table class="week-table comparison-table">
-                <caption>
-                  내 수업과 만남 가능한 시간 중 달송이와 겹치는 시간을
-                  표시합니다.
-                </caption>
+                <caption>내 수업과 만남 가능한 시간 중 달송이와 겹치는 시간을 표시합니다.</caption>
                 <thead>
                   <tr>
-                    <th scope="col">시간</th>
-                    <th scope="col">월요일</th>
-                    <th scope="col">화요일</th>
-                    <th scope="col">수요일</th>
-                    <th scope="col">목요일</th>
-                    <th scope="col">금요일</th>
+                    <th scope="col">시간</th><th scope="col">월요일</th><th scope="col">화요일</th>
+                    <th scope="col">수요일</th><th scope="col">목요일</th><th scope="col">금요일</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">09–11</th>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td>—</td>
+                    <td class="course course--soft">대학의 이해</td><td>—</td>
+                    <td class="course course--soft">대학의 이해</td><td>—</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">11–13</th>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
+                    <td>—</td><td class="course course--warm">영어회화</td>
+                    <td>—</td><td class="course course--warm">영어회화</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">13–15</th>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td>—</td>
+                    <td class="course">교양 수업</td><td>—</td>
+                    <td class="course">교양 수업</td><td>—</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">15–17</th>
-                    <td>—</td>
-                    <td class="free-time">나만 가능</td>
-                    <td>—</td>
-                    <td class="free-time">나만 가능</td>
-                    <td class="shared-time">함께 가능</td>
+                    <td>—</td><td class="free-time">나만 가능</td><td>—</td>
+                    <td class="free-time">나만 가능</td><td class="shared-time">함께 가능</td>
                   </tr>
                   <tr>
                     <th scope="row">17–19</th>
-                    <td class="free-time">나만 가능</td>
-                    <td>—</td>
-                    <td class="shared-time">함께 가능</td>
-                    <td class="shared-time">함께 가능</td>
-                    <td class="shared-time">함께 가능</td>
+                    <td class="free-time">나만 가능</td><td>—</td><td class="shared-time">함께 가능</td>
+                    <td class="shared-time">함께 가능</td><td class="shared-time">함께 가능</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <ul class="schedule-legend" aria-label="시간표 범례">
-              <li class="schedule-legend__item schedule-legend__item--shared">
-                함께 만남 가능
-              </li>
-              <li class="schedule-legend__item schedule-legend__item--free">
-                나만 만남 가능
-              </li>
-              <li class="schedule-legend__item schedule-legend__item--course">
-                수업
-              </li>
+              <li class="schedule-legend__item schedule-legend__item--shared">함께 만남 가능</li>
+              <li class="schedule-legend__item schedule-legend__item--free">나만 만남 가능</li>
+              <li class="schedule-legend__item schedule-legend__item--course">수업</li>
             </ul>
             <div class="shared-slots">
               <h3>이 시간에 만나요</h3>
               <ul>
-                <li>
-                  <strong>수요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>목요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>금요일 15–17시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>금요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
+                <li><strong>수요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>목요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>금요일 15–17시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>금요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
               </ul>
             </div>
-            <p class="table-note">
-              만남 가능한 시간은 서로의 일정에 맞춰 다시 확인해 주세요.
-            </p>
-            <a class="text-link" href="friend-profile.html#moon"
-              >달송이 프로필 보기 →</a
-            >
+            <p class="table-note">만남 가능한 시간은 서로의 일정에 맞춰 다시 확인해 주세요.</p>
+            <a class="text-link" href="friend-profile.html#moon">달송이 프로필 보기 →</a>
           </section>
-          <section
-            class="panel comparison-view"
-            id="with-spring"
-            tabindex="-1"
-            aria-labelledby="compare-spring"
-          >
+
+          <section class="panel comparison-view" id="with-spring" tabindex="-1" aria-labelledby="compare-spring">
             <div class="panel-heading">
               <h2 id="compare-spring">눈송이 × 봄송이</h2>
               <span class="tag tag--olive">함께 만날 시간 4칸</span>
             </div>
-            <div
-              class="table-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="봄송이와 공강 비교 시간표, 좌우 스크롤 가능"
-            >
+            <div class="table-scroll" tabindex="0" role="region"
+              aria-label="봄송이와 공강 비교 시간표, 좌우 스크롤 가능">
               <table class="week-table comparison-table">
-                <caption>
-                  내 수업과 만남 가능한 시간 중 봄송이와 겹치는 시간을
-                  표시합니다.
-                </caption>
+                <caption>내 수업과 만남 가능한 시간 중 봄송이와 겹치는 시간을 표시합니다.</caption>
                 <thead>
                   <tr>
-                    <th scope="col">시간</th>
-                    <th scope="col">월요일</th>
-                    <th scope="col">화요일</th>
-                    <th scope="col">수요일</th>
-                    <th scope="col">목요일</th>
-                    <th scope="col">금요일</th>
+                    <th scope="col">시간</th><th scope="col">월요일</th><th scope="col">화요일</th>
+                    <th scope="col">수요일</th><th scope="col">목요일</th><th scope="col">금요일</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">09–11</th>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td class="course course--soft">대학의 이해</td>
-                    <td>—</td>
-                    <td>—</td>
+                    <td class="course course--soft">대학의 이해</td><td>—</td>
+                    <td class="course course--soft">대학의 이해</td><td>—</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">11–13</th>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
-                    <td class="course course--warm">영어회화</td>
-                    <td>—</td>
+                    <td>—</td><td class="course course--warm">영어회화</td>
+                    <td>—</td><td class="course course--warm">영어회화</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">13–15</th>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td class="course">교양 수업</td>
-                    <td>—</td>
-                    <td>—</td>
+                    <td class="course">교양 수업</td><td>—</td>
+                    <td class="course">교양 수업</td><td>—</td><td>—</td>
                   </tr>
                   <tr>
                     <th scope="row">15–17</th>
-                    <td>—</td>
-                    <td class="shared-time">함께 가능</td>
-                    <td>—</td>
-                    <td class="shared-time">함께 가능</td>
-                    <td class="free-time">나만 가능</td>
+                    <td>—</td><td class="shared-time">함께 가능</td><td>—</td>
+                    <td class="shared-time">함께 가능</td><td class="free-time">나만 가능</td>
                   </tr>
                   <tr>
                     <th scope="row">17–19</th>
-                    <td class="shared-time">함께 가능</td>
-                    <td>—</td>
-                    <td class="free-time">나만 가능</td>
-                    <td class="free-time">나만 가능</td>
-                    <td class="shared-time">함께 가능</td>
+                    <td class="shared-time">함께 가능</td><td>—</td><td class="free-time">나만 가능</td>
+                    <td class="free-time">나만 가능</td><td class="shared-time">함께 가능</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <ul class="schedule-legend" aria-label="시간표 범례">
-              <li class="schedule-legend__item schedule-legend__item--shared">
-                함께 만남 가능
-              </li>
-              <li class="schedule-legend__item schedule-legend__item--free">
-                나만 만남 가능
-              </li>
-              <li class="schedule-legend__item schedule-legend__item--course">
-                수업
-              </li>
+            <ul class="schedule-legend" aria-label="시간표">
+              <li class="schedule-legend__item schedule-legend__item--shared">함께 만남 가능</li>
+              <li class="schedule-legend__item schedule-legend__item--free">나만 만남 가능</li>
+              <li class="schedule-legend__item schedule-legend__item--course">수업</li>
             </ul>
             <div class="shared-slots">
               <h3>이 시간에 만나요</h3>
               <ul>
-                <li>
-                  <strong>월요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>화요일 15–17시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>목요일 15–17시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
-                <li>
-                  <strong>금요일 17–19시</strong
-                  ><a class="text-link" href="group.html"
-                    >함께할 소모임 찾기 →</a
-                  >
-                </li>
+                <li><strong>월요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>화요일 15–17시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>목요일 15–17시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
+                <li><strong>금요일 17–19시</strong><a class="text-link" href="group.html">함께할 소모임 찾기 →</a></li>
               </ul>
             </div>
-            <p class="table-note">
-              만남 가능한 시간은 서로의 일정에 맞춰 다시 확인해 주세요.
-            </p>
-            <a class="text-link" href="friend-profile.html#spring"
-              >봄송이 프로필 보기 →</a
-            >
+            <p class="table-note">만남 가능한 시간은 서로의 일정에 맞춰 다시 확인해 주세요.</p>
+            <a class="text-link" href="friend-profile.html#spring">봄송이 프로필 보기 →</a>
           </section>
         </div>
+
         <p class="back-to-profile">
           <a class="text-link" href="mypage.html">← 마이페이지로 돌아가기</a>
         </p>
+
+        <section class="panel timetable-editor" id="my-timetable">
+          <h2>내 시간표 과목명 수정</h2>
+          <form id="timetable-form">
+            <p class="table-note">시간과 요일은 고정이에요. 빈칸은 수업이 없는 시간이에요.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="내 시간표 입력">
+              <table class="week-table">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <button class="btn" type="submit">시간표 저장</button>
+            <p id="timetable-message" class="table-note" role="status"></p>
+          </form>
+        </section>
       </main>
       <footer class="site-footer site-footer--compact">
         <p>© 2026 SM TOWN. 모든 권리 보유.</p>
         <p>SM TOWN 팀 | 대학 팀 프로젝트</p>
       </footer>
     </div>
+
+    <script>
+      const editor = document.getElementById("my-timetable");
+      const sourceTable = document.querySelector("#with-flower .week-table");
+      const editorBody = editor.querySelector("tbody");
+      const firstCells = sourceTable.querySelectorAll("tbody td");
+      const views = document.querySelectorAll(".comparison-view");
+      const days = ["월요일", "화요일", "수요일", "목요일", "금요일"];
+      const times = ["09–11", "11–13", "13–15", "15–17", "17–19"];
+      const key = "sm-town-timetable";
+      const saved = JSON.parse(localStorage.getItem(key));
+      const courses = saved || [];
+      const originalClasses = [];
+
+      for (let i = 0; i < views.length; i++) {
+        const cells = views[i].querySelectorAll("tbody td");
+        originalClasses[i] = [];
+
+        for (let j = 0; j < cells.length; j++) {
+          originalClasses[i].push(cells[j].className);
+        }
+      }
+
+      if (saved === null) {
+        for (let i = 0; i < firstCells.length; i++) {
+          let name = "";
+
+          if (firstCells[i].classList.contains("course")) {
+            name = firstCells[i].innerText;
+          }
+
+          courses.push(name);
+        }
+      }
+
+      editor.querySelector("thead").innerHTML = sourceTable.querySelector("thead").innerHTML;
+
+      for (let row = 0; row < times.length; row++) {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.innerText = times[row];
+        tr.appendChild(th);
+
+        for (let day = 0; day < days.length; day++) {
+          const td = document.createElement("td");
+          const input = document.createElement("input");
+          input.type = "text";
+          input.maxLength = 40;
+          input.value = courses[row * days.length + day];
+          input.setAttribute("aria-label", days[day] + " " + times[row] + "시 과목명");
+          td.appendChild(input);
+          tr.appendChild(td);
+        }
+
+        editorBody.appendChild(tr);
+      }
+
+      function addSharedSlot(list, day, row) {
+        const item = document.createElement("li");
+        const time = document.createElement("strong");
+        const link = document.createElement("a");
+
+        time.innerText = days[day] + " " + times[row] + "시";
+        link.href = "group.html";
+        link.className = "text-link";
+        link.innerText = "함께할 소모임 찾기 →";
+
+        item.appendChild(time);
+        item.appendChild(link);
+        list.appendChild(item);
+      }
+
+      function updateComparison() {
+        for (let i = 0; i < views.length; i++) {
+          const cells = views[i].querySelectorAll("tbody td");
+          const list = views[i].querySelector(".shared-slots ul");
+          list.innerHTML = "";
+          let count = 0;
+
+          for (let day = 0; day < days.length; day++) {
+            for (let row = 0; row < times.length; row++) {
+              const index = row * days.length + day;
+              const cell = cells[index];
+              const oldClass = originalClasses[i][index];
+
+              if (courses[index] !== "") {
+                cell.className = "course";
+
+                if (oldClass.indexOf("course") === 0) {
+                  cell.className = oldClass;
+                }
+
+                cell.innerText = courses[index];
+              } else if (oldClass === "shared-time") {
+                cell.className = "shared-time";
+                cell.innerText = "함께 가능";
+                addSharedSlot(list, day, row);
+                count++;
+              } else if (oldClass === "free-time") {
+                cell.className = "free-time";
+                cell.innerText = "나만 가능";
+              } else {
+                cell.className = "";
+                cell.innerText = "—";
+              }
+            }
+          }
+
+          if (count === 0) {
+            const item = document.createElement("li");
+            item.innerText = "함께 가능한 시간이 없어요.";
+            list.appendChild(item);
+          }
+
+          views[i].querySelector(".panel-heading .tag").innerText =
+            "함께 만날 시간 " + count + "칸";
+        }
+      }
+
+      function saveTimetable(event) {
+        event.preventDefault();
+        const inputs = editorBody.querySelectorAll("input");
+
+        for (let i = 0; i < inputs.length; i++) {
+          courses[i] = inputs[i].value.trim();
+          inputs[i].value = courses[i];
+        }
+
+        localStorage.setItem(key, JSON.stringify(courses));
+        updateComparison();
+        document.getElementById("timetable-message").innerText = "시간표를 저장했어요.";
+      }
+
+      document.getElementById("timetable-form").addEventListener("submit", saveTimetable);
+
+      if (saved !== null) {
+        updateComparison();
+      }
+    </script>
   </body>
 </html>
 <!-- --------------------- -->

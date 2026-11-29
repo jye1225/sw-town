@@ -4,27 +4,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="16팀 SM TOWN · 이해인, 장예은, 조효원" />
-    <meta
-      name="description"
-      content="친구 목록 · 눈송이들의 취향이 만나는 곳, SM TOWN"
-    />
+    <meta name="author" content="16팀 SM TOWN 이해인, 장예은, 조효원" />
+    <meta name="description" content="친구 목록 눈송이들의 취향이 만나는 곳, SM TOWN" />
     <title>친구 목록 | SM TOWN</title>
     <link rel="stylesheet" href="css/common.css" />
     <link rel="stylesheet" href="css/friend.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 바로 가기</a>
+
     <div class="page page--content">
       <header class="site-header site-header--compact">
         <a href="index.html" class="logo">SM TOWN.</a>
         <nav class="gnb gnb--compact" aria-label="주요 메뉴">
           <a href="index.html" class="gnb__link">HOME</a>
-          <a href="friend.html" class="gnb__link is-active" aria-current="page"
-            >FRIEND</a
-          >
+          <a href="friend.html" class="gnb__link is-active" aria-current="page">FRIEND</a>
           <a href="group.html" class="gnb__link">GROUP</a>
           <a href="calendar.html" class="gnb__link">CALENDAR</a>
+          <a href="trade.html" class="gnb__link">TRADE</a>
           <a href="mypage.html" class="gnb__link">MY PAGE</a>
           <a href="login.html" class="profile-btn" aria-label="로그인">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -34,90 +31,98 @@
           </a>
         </nav>
       </header>
+
       <main id="main-content" class="page-main page-main--padded">
         <header class="page-intro">
           <div>
-            <p class="eyebrow">MY FRIENDS</p>
             <h1>함께하는 친구들</h1>
-            <p class="page-description">
-              취향으로 이어진 소중한 인연을 한곳에서 만나보세요.
-            </p>
+            <p class="page-description">취향으로 이어진 소중한 인연을 한곳에서 만나보세요.</p>
           </div>
         </header>
+
         <nav class="tabs" aria-label="친구 화면">
-          <a class="tab" href="friend.html">친구 찾기</a
-          ><a class="tab active" href="friends.html" aria-current="page"
-            >내 친구 목록</a
-          >
+          <a class="tab" href="friend.html">친구 찾기</a>
+          <a class="tab active" href="friends.html" aria-current="page">내 친구 목록</a>
         </nav>
-        <h2 class="section-title">
-          내 친구 <span class="friend-count">4명</span>
-        </h2>
+
+        <h2 class="section-title">내 친구 <span class="friend-count">0명</span></h2>
+
         <div class="friend-list">
-          <a class="panel friend-item" href="friend-profile.html#flower"
-            ><img
-              class="avatar avatar--flower"
-              src="images/profile/snow-avatar.svg"
-              alt="꽃송이의 눈송이 프로필 일러스트"
-              width="120"
-              height="140"
-            />
+          <a class="panel friend-item" href="friend-profile.html#flower">
+            <img class="avatar avatar--flower" src="images/profile/snow-avatar.svg"
+              alt="꽃송이의 눈송이 프로필 일러스트" width="120" height="140" />
             <div class="friend-copy">
               <h3>꽃송이</h3>
-              <p>경영학부 · 24학번</p>
+              <p>경영학부 24학번</p>
               <p>카페 탐방과 전시 보는 걸 좋아해요.</p>
             </div>
-            <span class="view-link">프로필 보기 →</span></a
-          ><a class="panel friend-item" href="friend-profile.html#star"
-            ><img
-              class="avatar avatar--star"
-              src="images/profile/snow-avatar.svg"
-              alt="별송이의 눈송이 프로필 일러스트"
-              width="120"
-              height="140"
-            />
+            <span class="view-link">프로필 보기 →</span>
+          </a>
+
+          <a class="panel friend-item" href="friend-profile.html#star">
+            <img class="avatar avatar--star" src="images/profile/snow-avatar.svg"
+              alt="별송이의 눈송이 프로필 일러스트" width="120" height="140" />
             <div class="friend-copy">
               <h3>별송이</h3>
-              <p>미디어학부 · 23학번</p>
+              <p>미디어학부 23학번</p>
               <p>영화와 음악 이야기 나눌 친구 구해요.</p>
             </div>
-            <span class="view-link">프로필 보기 →</span></a
-          ><a class="panel friend-item" href="friend-profile.html#moon"
-            ><img
-              class="avatar avatar--moon"
-              src="images/profile/snow-avatar.svg"
-              alt="달송이의 눈송이 프로필 일러스트"
-              width="120"
-              height="140"
-            />
+            <span class="view-link">프로필 보기 →</span>
+          </a>
+
+          <a class="panel friend-item" href="friend-profile.html#moon">
+            <img class="avatar avatar--moon" src="images/profile/snow-avatar.svg"
+              alt="달송이의 눈송이 프로필 일러스트" width="120" height="140" />
             <div class="friend-copy">
               <h3>달송이</h3>
-              <p>시각영상디자인과 · 24학번</p>
+              <p>시각영상디자인과 24학번</p>
               <p>사진 찍고 산책하는 시간을 좋아해요.</p>
             </div>
-            <span class="view-link">프로필 보기 →</span></a
-          ><a class="panel friend-item" href="friend-profile.html#spring"
-            ><img
-              class="avatar avatar--spring"
-              src="images/profile/snow-avatar.svg"
-              alt="봄송이의 눈송이 프로필 일러스트"
-              width="120"
-              height="140"
-            />
+            <span class="view-link">프로필 보기 →</span>
+          </a>
+
+          <a class="panel friend-item" href="friend-profile.html#spring">
+            <img class="avatar avatar--spring" src="images/profile/snow-avatar.svg"
+              alt="봄송이의 눈송이 프로필 일러스트" width="120" height="140" />
             <div class="friend-copy">
               <h3>봄송이</h3>
-              <p>소프트웨어학부 · 25학번</p>
+              <p>소프트웨어학부 25학번</p>
               <p>독서와 보드게임을 즐겨요.</p>
             </div>
-            <span class="view-link">프로필 보기 →</span></a
-          >
+            <span class="view-link">프로필 보기 →</span>
+          </a>
         </div>
+
+        <p id="empty-friends" class="table-note" hidden>아직 추가한 친구가 없어요.</p>
       </main>
       <footer class="site-footer site-footer--compact">
         <p>© 2026 SM TOWN. 모든 권리 보유.</p>
         <p>SM TOWN 팀 | 대학 팀 프로젝트</p>
       </footer>
     </div>
+
+    <script>
+      function showFriendList() {
+        const friends = JSON.parse(localStorage.getItem("sm-town-friends")) || [];
+        const cards = document.querySelectorAll(".friend-list .friend-item");
+        let count = 0;
+
+        for (let i = 0; i < cards.length; i++) {
+          const href = cards[i].getAttribute("href");
+          const friendId = href.split("#")[1];
+          cards[i].hidden = friends.indexOf(friendId) === -1;
+
+          if (!cards[i].hidden) {
+            count++;
+          }
+        }
+
+        document.querySelector(".friend-count").innerText = count + "명";
+        document.getElementById("empty-friends").hidden = count > 0;
+      }
+
+      window.addEventListener("pageshow", showFriendList);
+    </script>
   </body>
 </html>
 <!-- --------------------- -->
