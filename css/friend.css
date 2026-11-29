@@ -386,9 +386,9 @@ body:has(#with-spring:target) .state-skip[href="#with-spring"] {
   color: var(--color-brand);
 }
 
-.circle-btn.yes:disabled {
+.circle-btn.yes[aria-pressed="true"] {
   background: var(--color-active);
-  cursor: default;
+  color: var(--color-olive);
 }
 
 .timetable-editor {
@@ -399,9 +399,7 @@ body:has(#with-spring:target) .state-skip[href="#with-spring"] {
   margin-bottom: 16px;
 }
 
-.timetable-editor input,
-.trade-form input,
-.trade-form textarea {
+.timetable-editor input {
   width: 100%;
   padding: 8px;
   border: 1px solid var(--color-border);
@@ -419,81 +417,7 @@ body:has(#with-spring:target) .state-skip[href="#with-spring"] {
   margin-top: 12px;
 }
 
-.trade-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.trade-card {
-  padding: 0;
-  overflow: hidden;
-}
-
-.trade-photo {
-  display: block;
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  background: var(--color-active);
-}
-
-.trade-photo-placeholder {
-  display: grid;
-  place-items: center;
-  color: var(--color-muted);
-}
-
-.trade-body,
-.trade-form {
-  display: grid;
-  gap: 10px;
-}
-
-.trade-body {
-  padding: 16px;
-  overflow-wrap: anywhere;
-}
-
-.trade-body p {
-  white-space: pre-wrap;
-}
-
-.trade-body .btn,
-.trade-form .btn {
-  justify-self: start;
-}
-
-.trade-body .btn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.trade-form {
-  max-width: 640px;
-  margin-top: 24px;
-}
-
-.trade-form label {
-  font-weight: 700;
-}
-
-.trade-form .btn {
-  margin-top: 8px;
-}
-
-@media (max-width: 900px) {
-  .trade-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (max-width: 640px) {
-  .trade-grid {
-    grid-template-columns: 1fr;
-  }
-
   .gnb--compact {
     flex-wrap: wrap;
   }
