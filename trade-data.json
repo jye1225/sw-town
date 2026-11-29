@@ -3,17 +3,9 @@
     {
       "name": "A4 클리어 파일",
       "photo": "",
-      "description": "깨끗하게 쓴 투명 파일 두 개 나눠요.",
+      "description": "깨끗하게 쓴 투명 파일 두 개 나눔해요!.",
       "place": "학생회관 1층 안내판 옆",
-      "dropoffTime": "",
-      "claimed": false
-    },
-    {
-      "name": "새 미니 노트",
-      "photo": "",
-      "description": "한 번도 쓰지 않은 작은 줄노트예요.",
-      "place": "중앙도서관 1층 사물함 옆",
-      "dropoffTime": "",
+      "dropoffTime": "2026-12-4 13:00 ",
       "claimed": false
     }
   ]
