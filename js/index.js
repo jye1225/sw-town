@@ -197,21 +197,17 @@ function getWeather(code) {
   return { icon: "⛈️", text: "뇌우" };
 }
 
-const todayText =
-  now.getFullYear() + "-" + twoDigits(now.getMonth() + 1) + "-" + twoDigits(now.getDate());
-
 fetch(
   "https://api.open-meteo.com/v1/forecast?latitude=37.546&longitude=126.964" +
-    "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code" +
+    "&current=temperature_2m,apparent_temperature,weather_code" +
     "&hourly=temperature_2m,weather_code" +
-    "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset" +
-    "&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=2"
+    "&daily=temperature_2m_max,temperature_2m_min" +
+    "&timezone=Asia%2FSeoul&forecast_days=2"
 )
   .then((response) => response.json())
   .then((data) => {
     const current = data.current;
     const weather = getWeather(current.weather_code);
-    const sunset = data.daily.sunset[0].replace(todayText + "T", ""); // "17:14"
 
     let hoursHtml = "";
     for (let i = 1; i <= 5; i++) {
@@ -237,12 +233,6 @@ fetch(
           <p>최저 ${Math.round(data.daily.temperature_2m_min[0])}°</p>
         </div>
       </div>
-      <ul class="weather__stats">
-        <li><span>습도</span><strong>${current.relative_humidity_2m}%</strong></li>
-        <li><span>바람</span><strong>${current.wind_speed_10m}m/s</strong></li>
-        <li><span>강수 확률</span><strong>${data.daily.precipitation_probability_max[0]}%</strong></li>
-        <li><span>일몰</span><strong>${sunset}</strong></li>
-      </ul>
       <ul class="weather__hours">${hoursHtml}</ul>`;
 
     document.getElementById("weather-time").innerText =

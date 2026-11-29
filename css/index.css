@@ -367,10 +367,6 @@
 }
 
 /* 날씨 위젯 */
-.weather-box {
-  background-image: linear-gradient(#f8f6f2, #e6e8d8);
-}
-
 .weather__main {
   display: flex;
   align-items: center;
@@ -402,38 +398,10 @@
   color: #635936;
 }
 
-.weather__stats {
-  display: flex;
-  margin: 16px 0 12px;
-  list-style: none;
-}
-
-.weather__stats li {
-  width: 23.5%;
-  margin-right: 2%;
-  padding: 8px 4px;
-  border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.6);
-  text-align: center;
-}
-
-.weather__stats li:last-child {
-  margin-right: 0;
-}
-
-.weather__stats span {
-  display: block;
-  font-size: 12px;
-  color: #6a6458;
-}
-
-.weather__stats strong {
-  font-size: 15px;
-}
-
 .weather__hours {
   display: flex;
   justify-content: space-between;
+  margin-top: 16px;
   padding-top: 12px;
   border-top: 1px solid #dcd8d0;
   list-style: none;
