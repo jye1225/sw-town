@@ -52,7 +52,6 @@
           <a class="tab" href="friends.html">내 친구 목록</a>
         </nav>
 
-        <p id="friend-message" class="friend-message" role="status"></p>
 
         <div class="discovery">
           <fieldset class="recommendations">
@@ -106,7 +105,7 @@
                     <button type="button" class="circle-btn yes" id="flower"
                       value="꽃송이" aria-label="꽃송이 친구 추가">♡</button>
                   </div>
-                  <p class="action-caption">✕ 다음 친구 ♡ 친구 추가</p>
+                  <p class="action-caption">✕ 다음 친구 ♡ 친구 추가/해제</p>
                 </div>
               </article>
 
@@ -138,7 +137,7 @@
                     <button type="button" class="circle-btn yes" id="star"
                       value="별송이" aria-label="별송이 친구 추가">♡</button>
                   </div>
-                  <p class="action-caption">✕ 다음 친구 ♡ 친구 추가</p>
+                  <p class="action-caption">✕ 다음 친구 ♡ 친구 추가/해제</p>
                 </div>
               </article>
 
@@ -170,7 +169,7 @@
                     <button type="button" class="circle-btn yes" id="moon"
                       value="달송이" aria-label="달송이 친구 추가">♡</button>
                   </div>
-                  <p class="action-caption">✕ 다음 친구 ♡ 친구 추가</p>
+                  <p class="action-caption">✕ 다음 친구 ♡ 친구 추가/해제</p>
                 </div>
               </article>
 
@@ -202,7 +201,7 @@
                     <button type="button" class="circle-btn yes" id="spring"
                       value="봄송이" aria-label="봄송이 친구 추가">♡</button>
                   </div>
-                  <p class="action-caption">✕ 다음 친구 ♡ 친구 추가</p>
+                  <p class="action-caption">✕ 다음 친구 ♡ 친구 추가/해제</p>
                 </div>
               </article>
             </div>
@@ -228,41 +227,55 @@
 
     <script>
       const hearts = document.querySelectorAll("button.circle-btn.yes");
-      const message = document.getElementById("friend-message");
+     
       const key = "sm-town-friends";
 
       function getFriends() {
         return JSON.parse(localStorage.getItem(key)) || [];
       }
 
-      function showAdded(button) {
-        button.innerText = "♥";
-        button.disabled = true;
-        button.setAttribute("aria-label", button.value + " 친구 추가됨");
+      function updateHeart(button, isAdded) {
+        if (isAdded) {
+          button.innerText = "♥";
+        } else {
+          button.innerText = "♡";
+        }
+
+        button.setAttribute("aria-pressed", String(isAdded));
       }
 
-      function addFriend(event) {
+      function toggleFriend(event) {
         const button = event.currentTarget;
         const friends = getFriends();
+        const index = friends.indexOf(button.id);
 
-        if (friends.indexOf(button.id) === -1) {
+        if (index === -1) {
           friends.push(button.id);
           localStorage.setItem(key, JSON.stringify(friends));
+          updateHeart(button, true);
+          
+        } else {
+          friends.splice(index, 1);
+          localStorage.setItem(key, JSON.stringify(friends));
+          updateHeart(button, false);
+          
         }
-
-        showAdded(button);
-        message.innerText = button.value + "님을 친구 목록에 추가했어요.";
       }
 
-      const friends = getFriends();
+      function syncHearts() {
+        const friends = getFriends();
+
+        for (let i = 0; i < hearts.length; i++) {
+          const isAdded = friends.indexOf(hearts[i].id) !== -1;
+          updateHeart(hearts[i], isAdded);
+        }
+      }
 
       for (let i = 0; i < hearts.length; i++) {
-        if (friends.indexOf(hearts[i].id) !== -1) {
-          showAdded(hearts[i]);
-        }
-
-        hearts[i].addEventListener("click", addFriend);
+        hearts[i].addEventListener("click", toggleFriend);
       }
+
+      window.addEventListener("pageshow", syncHearts);
     </script>
   </body>
 </html>
