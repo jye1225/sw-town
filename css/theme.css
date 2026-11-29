@@ -1,0 +1,135 @@
+/* ------- 예은 작업 부분: 다크모드 공통 색상 ------- */
+.dark-mode {
+  --color-bg: #242823;
+  --color-surface: #30362e;
+  --color-paper: #282e27;
+  --color-border: #58614f;
+  --color-text: #f2eee3;
+  --color-text-sub: #ddd8c8;
+  --color-muted: #c6c9b9;
+  --color-brand: #e2ba8f;
+  --color-active: #4d5d40;
+  --color-active-border: #889b70;
+  --color-surface-strong: #404a37;
+  --color-surface-sunken: #37402f;
+  --color-primary: #53663f;
+  --color-primary-hover: #647b4b;
+  --color-olive-light: #3e4e32;
+  --color-olive-dark: #edf0df;
+  --color-time-free: #3b5032;
+  --color-time-course: #414936;
+  --color-time-shared: #53663f;
+  --color-time-shared-text: #fff;
+  --color-warm-light: #584536;
+  --color-warm-dark: #f3e3cf;
+  --color-sage-light: #354d43;
+  --color-sage-dark: #e5eee7;
+}
+.dark-mode body,
+.dark-mode .page {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.dark-mode .site-header,
+.dark-mode .site-footer {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.dark-mode .logo,
+.dark-mode .text-link,
+.dark-mode .home-section__link {
+  color: var(--color-brand);
+}
+.dark-mode .hero__eyebrow,
+.dark-mode .guide__link,
+.dark-mode .about-page__eyebrow,
+.dark-mode .about-page__step {
+  color: var(--color-brand);
+}
+.dark-mode .first-visit__close,
+.dark-mode .home-section__desc,
+.dark-mode .idea__desc,
+.dark-mode .guide__desc,
+.dark-mode .hotplace-card__count,
+.dark-mode .hotplace-card__desc,
+.dark-mode .day__count,
+.dark-mode .record__meta,
+.dark-mode .about-header__skip,
+.dark-mode .about-page__desc,
+.dark-mode .about-page__hint {
+  color: var(--color-muted);
+}
+.dark-mode .idea,
+.dark-mode .hotplace-card,
+.dark-mode .record-form,
+.dark-mode .login-notice,
+.dark-mode .about-page:nth-child(2n) {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.dark-mode .idea__time,
+.dark-mode .place-card__rank {
+  background: var(--color-active);
+  color: var(--color-text);
+}
+.dark-mode .day .day__link:hover {
+  background: var(--color-active);
+}
+.dark-mode .btn,
+.dark-mode .profile-btn,
+.dark-mode .chip,
+.dark-mode .gnb__link:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+.dark-mode .btn--primary,
+.dark-mode .chip--active,
+.dark-mode .gnb__link.is-active {
+  background: var(--color-active);
+  color: var(--color-text);
+}
+.dark-mode .panel,
+.dark-mode .first-visit,
+.dark-mode .place-card,
+.dark-mode .notice-item,
+.dark-mode .summary-item,
+.dark-mode .meeting-guide {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  color-scheme: dark;
+  background: var(--color-paper);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+.dark-mode .auth__desc,
+.dark-mode .form-field__hint,
+.dark-mode .notice-item__body,
+.dark-mode .notice-item__date,
+.dark-mode .summary-item__label,
+.dark-mode .place-card__count {
+  color: var(--color-muted);
+}
+.dark-mode .calendar__weekdays,
+.dark-mode .day,
+.dark-mode .record-detail,
+.dark-mode .guide {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.dark-mode .day__link {
+  color: var(--color-text);
+}
+.dark-mode .day__link--selected {
+  background: var(--color-active);
+}
+.dark-mode .btn:hover,
+.dark-mode .chip:hover {
+  background: var(--color-surface-strong);
+}
+/* --------------------- */

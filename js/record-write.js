@@ -104,6 +104,13 @@ function showError(event, message) {
 
 // 5. 저장하기: 입력이 맞으면 저장하고, 폼이 제출되어 캘린더(action)로 이동합니다.
 recordForm.addEventListener("submit", (event) => {
+  // ------- 예은 작업 부분: 활동 배지에 사용할 작성자 확인 -------
+  const recordUser = getLoginUser();
+  if (!recordUser) {
+    showError(event, "로그인 후 기록을 저장해 주세요.");
+    return;
+  }
+  // ---------------------
   if (titleInput.value.length > 20) {
     showError(event, "제목은 20자 이하로 입력해 주세요.");
     return;
@@ -134,6 +141,12 @@ recordForm.addEventListener("submit", (event) => {
   const record = {
     id: id,
     mine: true,
+    // ------- 예은 작업 부분: 기록을 수정해도 기존 작성자는 유지 -------
+    ownerEmail:
+      editRecord && editRecord.ownerEmail
+        ? editRecord.ownerEmail
+        : recordUser.email,
+    // ---------------------
     date: dateInput.value,
     title: titleInput.value,
     place: placeInput.value,

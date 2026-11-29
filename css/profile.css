@@ -1,449 +1,233 @@
 /* ------- 예은 작업 부분 ------- */
-/* 마이페이지와 프로필 수정 전용 스타일. 공통 UI는 common.css를 참고합니다. */
 .profile-stack {
   display: grid;
-  gap: 20px;
+  gap: 24px;
 }
-
 .profile-summary {
   display: flex;
   align-items: center;
   gap: 28px;
 }
-
 .profile-photo {
-  flex-shrink: 0;
   width: 120px;
   height: 140px;
-  border: 1px solid var(--color-olive-border);
-  border-radius: 10px;
-  background: var(--color-olive-light);
+  flex-shrink: 0;
   object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-olive-light);
 }
-
 .profile-summary__body {
   flex: 1;
   min-width: 0;
 }
-
 .profile-name {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 6px;
+  align-items: center;
+  gap: 12px;
 }
-
 .profile-name h2 {
-  font-size: 24px;
-  letter-spacing: -0.04em;
+  font-size: 28px;
 }
-
 .profile-bio {
-  margin-top: 14px;
-  font-size: 14px;
-  line-height: 1.8;
+  margin: 16px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-
 .profile-stats {
-  display: flex;
-  gap: 18px;
-  margin-top: 14px;
   color: var(--color-muted);
-  font-size: 12px;
 }
-
 .profile-stats strong {
-  margin-left: 5px;
   color: var(--color-text);
+  margin: 0 8px;
 }
-
 .profile-shortcuts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
-
-.shortcut {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 22px;
+.shortcut h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
 }
-
 .shortcut:hover {
-  border-color: var(--color-olive-line);
+  border-color: var(--color-brand);
   background: var(--color-surface-sunken);
 }
-
-.shortcut__icon {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--color-olive-light);
-  color: var(--color-olive);
-}
-
-.shortcut h2 {
-  margin-bottom: 4px;
-  font-size: 15px;
-}
-
-.shortcut__arrow {
-  position: absolute;
-  top: 24px;
-  right: 22px;
-  color: var(--color-muted);
-}
-
 .profile-columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
-
-.interest-panel .tags {
-  margin-block: 16px;
+.profile-columns .tags,
+.song-text {
+  margin-top: 18px;
 }
-
+/* 친구 프로필에서도 쓰므로 함께 유지합니다. */
+.interest-panel .tags {
+  margin: 16px 0;
+}
 .music {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-block: 18px 10px;
+  margin: 18px 0 10px;
 }
-
 .music__cover {
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  place-items: center;
   border: 1px solid var(--color-olive-border);
   border-radius: 8px;
   background: var(--color-olive-light);
-  color: var(--color-olive);
+  color: var(--color-olive-dark);
 }
-
 .music strong {
   display: block;
   font-size: 14px;
 }
-
-.my-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+.my-groups-grid {
+  margin-top: 20px;
 }
-
-.my-group {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-paper);
-}
-
-.my-group:hover {
-  border-color: var(--color-brand);
-}
-
-.my-group img {
-  width: 76px;
-  height: 76px;
-  border-radius: 7px;
-  object-fit: cover;
-}
-
-.my-group strong {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-}
-
-.my-group p {
-  color: var(--color-muted);
-  font-size: 12px;
-}
-
-/* ---------- 프로필 입력 ---------- */
-.profile-form {
-  display: grid;
-  gap: 20px;
-}
-
-.profile-form fieldset {
-  min-width: 0;
-  border: 0;
-}
-
-.profile-form legend {
-  margin-bottom: 18px;
-  font-size: 17px;
-  font-weight: 700;
-}
-
 .profile-basic {
   display: grid;
-  grid-template-columns: 130px minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: 150px 1fr;
   gap: 28px;
 }
-
 .profile-upload {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 12px;
   min-width: 0;
 }
-
-.profile-upload .profile-photo {
-  width: 110px;
-  height: 128px;
-}
-
-.profile-upload label {
-  color: var(--color-text-sub);
-  font-size: 12px;
-  font-weight: 600;
-}
-
 .profile-upload input {
   max-width: 100%;
-  font-size: 12px;
+  font-size: 14px;
 }
-
-.profile-upload input::file-selector-button {
-  margin-bottom: 6px;
-  padding: 6px 8px;
-  border: 1px solid var(--color-border);
-  border-radius: 5px;
-  background: var(--color-paper);
-  font: inherit;
-  cursor: pointer;
+.profile-upload small {
+  color: var(--color-muted);
 }
-
 .profile-fields {
   display: grid;
   grid-template-columns: 2fr 1fr 1.2fr;
-  align-items: start;
   gap: 16px;
 }
-
-.field {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
+.full-field {
+  grid-column: 1 / 4;
 }
-
-.field + .field--stacked {
-  margin-top: 20px;
-}
-
-.field label {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: 11px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 7px;
-  background: var(--color-paper);
-  color: var(--color-text);
-  font: inherit;
-  font-size: 14px;
-}
-
-.field textarea {
-  min-height: 112px;
-  resize: vertical;
-  line-height: 1.8;
-}
-
-.field small {
-  color: var(--color-muted);
-  font-size: 12px;
-}
-
-.field-help {
-  grid-column: 1 / -1;
-  color: var(--color-muted);
-  font-size: 12px;
-}
-
 .interest-choices {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-block: 16px 8px;
+  margin-top: 20px;
 }
-
-.interest-choice {
-  position: relative;
-  cursor: pointer;
-}
-
-.interest-choice input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.interest-choice span {
+.interest-option {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 7px 14px;
+  gap: 8px;
+  padding: 8px 14px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-paper);
-  font-size: 12px;
+  cursor: pointer;
 }
-
-.interest-choice input:checked + span {
-  border-color: var(--color-olive-strong);
-  background: var(--color-olive-light);
-  color: var(--color-olive-dark);
-  font-weight: 600;
+.interest-option.is-selected {
+  background: var(--color-active);
+  border-color: var(--color-active-border);
 }
-
-.interest-choice input:checked + span::before {
-  width: 9px;
-  height: 5px;
-  margin-right: 2px;
-  transform: translateY(-1px) rotate(-45deg);
-  border-bottom: 2px solid currentColor;
-  border-left: 2px solid currentColor;
-  content: "";
+.interest-option:hover {
+  border-color: var(--color-brand);
 }
-
-.interest-choice input:focus-visible + span {
-  outline: 3px solid var(--color-brand);
-  outline-offset: 3px;
-}
-
-.form-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.badge-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
-  padding-top: 6px;
+  list-style: none;
+  margin-top: 20px;
 }
-
-.form-actions__buttons {
-  display: flex;
-  gap: 10px;
-}
-
-.form-actions__buttons .btn {
-  min-width: 140px;
-}
-
-.form-actions p {
-  max-width: 440px;
+.activity-badge {
+  padding: 16px;
+  border: 1px dashed var(--color-border);
+  border-radius: 10px;
   color: var(--color-muted);
-  font-size: 12px;
-  text-align: center;
 }
-
-@media (max-width: 900px) {
+.activity-badge.earned {
+  background: var(--color-active);
+  border: 1px solid var(--color-active-border);
+  color: var(--color-text);
+}
+.activity-badge span {
+  display: block;
+  font-size: 15px;
+  margin-top: 7px;
+}
+.settings-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+.theme-option input {
+  width: 22px;
+  height: 22px;
+}
+.my-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 1024px) {
   .profile-summary {
     flex-wrap: wrap;
   }
-
-  .profile-summary > .btn {
-    margin-left: 148px;
+  .profile-fields {
+    grid-template-columns: 1fr 1fr;
   }
-
-  .my-groups {
-    grid-template-columns: 1fr;
+  .full-field {
+    grid-column: 1 / 3;
   }
 }
-
-@media (max-width: 640px) {
-  .profile-summary {
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .profile-photo {
-    width: 80px;
-    height: 96px;
-  }
-
-  .profile-name h2 {
-    font-size: 21px;
-  }
-
-  .profile-summary__body {
-    flex-basis: calc(100% - 98px);
-  }
-
-  .profile-bio {
-    font-size: 12px;
-  }
-
-  .profile-stats {
-    flex-wrap: wrap;
-    gap: 6px 12px;
-  }
-
-  .profile-summary > .btn {
-    width: 100%;
-    margin-left: 0;
-  }
-
+@media (max-width: 768px) {
   .profile-shortcuts,
-  .profile-columns {
+  .profile-columns,
+  .my-groups-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
-
-  .shortcut {
-    flex-direction: row;
-    align-items: center;
-    padding: 18px;
-  }
-
-  .shortcut__arrow {
-    top: 27px;
-  }
-
   .profile-basic {
     grid-template-columns: 1fr;
-    gap: 22px;
   }
-
-  .profile-upload {
-    align-items: flex-start;
-  }
-
-  .profile-fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .profile-fields .field:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .form-actions__buttons .btn {
-    min-width: 120px;
+  .profile-summary .btn {
+    width: 100%;
   }
 }
-
+@media (max-width: 480px) {
+  .profile-photo {
+    width: 90px;
+    height: 108px;
+  }
+  .profile-summary {
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .profile-fields,
+  .badge-list {
+    grid-template-columns: 1fr;
+  }
+  .full-field {
+    grid-column: 1;
+  }
+}
 /* --------------------- */
