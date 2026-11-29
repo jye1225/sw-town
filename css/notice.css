@@ -1,0 +1,83 @@
+/* ------- 해인 작업 부분 ------- */
+/* 공지사항, 자주 묻는 질문 (notice.html) */
+.notice-page {
+  word-break: keep-all;
+}
+
+.notice-tabs {
+  margin-bottom: 16px;
+}
+
+.notice-list,
+.faq-list {
+  max-width: 860px;
+  list-style: none;
+}
+
+.notice-item {
+  margin-bottom: 10px;
+  border: 1px solid #dcd8d0;
+  border-radius: 10px;
+  background-color: #f8f6f2;
+}
+
+/* 제목 줄: 왼쪽에 제목, 오른쪽에 날짜 */
+.notice-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 18px 20px;
+  border: none;
+  background-color: transparent;
+  text-align: left;
+}
+
+.notice-item__head:hover .notice-item__title {
+  color: #855936;
+}
+
+.notice-item__title {
+  margin-right: 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.notice-item__date {
+  font-size: 14px;
+  white-space: nowrap;
+  color: #635936;
+}
+
+/* 내용은 접혀 있다가, 제목을 누르면 JS가 보여 줍니다. */
+.notice-item__body {
+  display: none;
+  padding: 0 20px 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #635936;
+}
+
+.faq-search {
+  width: 100%;
+  max-width: 860px;
+  height: 46px;
+  margin-bottom: 16px;
+  padding: 0 16px;
+  border: 1px solid #dcd8d0;
+  border-radius: 8px;
+  background-color: #f8f6f2;
+  font-size: 15px;
+}
+
+@media screen and (max-width: 768px) {
+  .notice-item__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .notice-item__title {
+    margin: 0 0 4px 0;
+  }
+}
+/* --------------------- */

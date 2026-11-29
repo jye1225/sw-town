@@ -1,0 +1,84 @@
+{
+  "places": [
+    {
+      "name": "카페 SNOW",
+      "category": "카페",
+      "count": 24,
+      "desc": "창가 자리가 넓어서 수다 떨기 좋은 학교 앞 카페예요.",
+      "image": "images/memory/meeting-photo-02.png",
+      "link": "group-detail.html#cafe"
+    },
+    {
+      "name": "이촌 한강공원",
+      "category": "놀거리",
+      "count": 17,
+      "desc": "노을 시간에 맞춰 가면 산책하기 가장 좋아요.",
+      "image": "images/memory/meeting-photo-03.png",
+      "link": "group-detail.html#walk"
+    },
+    {
+      "name": "청파동 파스타집",
+      "category": "맛집",
+      "count": 14,
+      "desc": "수업 끝나고 저녁 먹으러 많이 가는 파스타집이에요.",
+      "image": "images/memory/meeting-photo-01.png",
+      "link": "group-detail.html#cafe"
+    },
+    {
+      "name": "보드게임이 있는 북카페",
+      "category": "놀거리",
+      "count": 11,
+      "desc": "책도 읽고 보드게임도 할 수 있는 북카페예요.",
+      "image": "images/memory/meeting-photo-05.png",
+      "link": "group-detail.html#reading"
+    },
+    {
+      "name": "학교 근처 북카페",
+      "category": "카페",
+      "count": 10,
+      "desc": "조용해서 책 이야기 나누기 좋은 카페예요.",
+      "image": "images/memory/meeting-photo-04.png",
+      "link": "group-detail.html#reading"
+    },
+    {
+      "name": "효창공원",
+      "category": "놀거리",
+      "count": 9,
+      "desc": "공강 시간에 잠깐 걷기 좋은 가까운 공원이에요.",
+      "image": "images/memory/meeting-photo-03.png",
+      "link": "group-detail.html#walk"
+    },
+    {
+      "name": "효창동 떡볶이집",
+      "category": "맛집",
+      "count": 8,
+      "desc": "양이 많아서 여럿이 나눠 먹기 좋아요.",
+      "image": "images/memory/meeting-photo-01.png",
+      "link": "group-detail.html#cafe"
+    },
+    {
+      "name": "교내 벤치",
+      "category": "놀거리",
+      "count": 6,
+      "desc": "날씨 좋은 날 공강 피크닉 장소로 인기예요.",
+      "image": "images/memory/meeting-photo-04.png",
+      "link": "group-detail.html#walk"
+    },
+    {
+      "name": "눈송이 베이커리",
+      "category": "카페",
+      "count": 7,
+      "desc": "갓 구운 빵이 나오는 오후 3시가 제일 붐벼요.",
+      "image": "images/memory/meeting-photo-02.png",
+      "link": "group-detail.html#cafe"
+    },
+    {
+      "name": "학교 앞 덮밥집",
+      "category": "맛집",
+      "count": 5,
+      "desc": "혼밥하기에도 편한 빠른 덮밥집이에요.",
+      "image": "images/memory/meeting-photo-05.png",
+      "link": "group-detail.html#cafe"
+    }
+  ]
+}

@@ -20,8 +20,8 @@
         <a href="index.html" class="logo">SM TOWN.</a>
       </header>
 
-      <main id="main-content" class="page-main auth auth--login">
-        <form class="auth__box" action="mypage.html" method="get">
+      <div id="main-content" class="page-main auth auth--login">
+        <form class="auth__box" id="login-form" action="mypage.html" method="get">
           <div class="auth__head">
             <h1 class="auth__title">로그인</h1>
             <p class="auth__desc">친구와 함께한 순간, 다시 이어가요.</p>
@@ -34,7 +34,6 @@
               id="email"
               class="form-field__input"
               placeholder="이메일을 입력해 주세요"
-              autocomplete="email"
               required
             />
           </div>
@@ -46,10 +45,11 @@
               id="password"
               class="form-field__input"
               placeholder="비밀번호를 입력해 주세요"
-              autocomplete="current-password"
               required
             />
           </div>
+
+          <p class="form-error" id="login-error"></p>
 
           <button type="submit" class="btn btn--primary">로그인</button>
 
@@ -57,13 +57,29 @@
             아직 회원이 아니신가요? <a href="signup.html">회원가입 ›</a>
           </p>
         </form>
-      </main>
+
+        <!-- 이미 로그인한 경우 폼 대신 보여 줍니다. -->
+        <section class="auth__box auth-complete" id="login-status">
+          <div class="auth__head">
+            <h1 class="auth__title" id="login-status-title">로그인 중이에요</h1>
+            <p class="auth__desc">다른 계정으로 바꾸려면 로그아웃해 주세요.</p>
+          </div>
+          <a href="mypage.html" class="btn btn--primary">마이페이지로 가기</a>
+          <a href="index.html" class="btn" id="logout-btn">로그아웃</a>
+        </section>
+      </div>
 
       <footer class="site-footer site-footer--compact">
         <p>© 2026 SM TOWN. 모든 권리 보유.</p>
-        <p>SM TOWN 팀 | 대학 팀 프로젝트</p>
+        <p>
+          <a href="about.html">서비스 소개</a> ·
+          <a href="notice.html">공지사항</a> · SM TOWN 팀 | 대학 팀 프로젝트
+        </p>
       </footer>
     </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
   </body>
 </html>
 <!-- --------------------- -->

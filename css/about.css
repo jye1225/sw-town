@@ -1,0 +1,177 @@
+/* ------- 해인 작업 부분 ------- */
+/* 서비스 소개: 한 화면에 한 페이지씩 보여 주고 JS가 위아래로 이동시킵니다. (12주 휠 예제) */
+.about-body {
+  height: 100vh;
+  overflow: hidden;
+  word-break: keep-all;
+}
+
+.about-header {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 7%;
+}
+
+.about-header__skip {
+  font-size: 14px;
+  font-weight: 700;
+  color: #635936;
+}
+
+.about-header__skip:hover {
+  text-decoration: underline;
+}
+
+/* 오른쪽 점: 세로로 가운데 정렬 */
+.about-dots {
+  position: fixed;
+  z-index: 5;
+  top: 50%;
+  right: 28px;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+
+.about-dot {
+  width: 12px;
+  height: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #855936;
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.about-dot--active {
+  background-color: #855936;
+}
+
+.page-container {
+  transition: transform 0.6s ease-in-out;
+}
+
+.about-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 100px 7%;
+}
+
+.about-page--intro {
+  flex-direction: column;
+  text-align: center;
+}
+
+.about-page:nth-child(2n) {
+  background-color: #f8f6f2;
+}
+
+.about-page__img {
+  width: 44%;
+  max-width: 520px;
+  height: 390px;
+  margin-right: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.about-page__text {
+  max-width: 420px;
+}
+
+.about-page__eyebrow,
+.about-page__step {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #855936;
+}
+
+.about-page__title {
+  margin-bottom: 14px;
+  font-size: 48px;
+  line-height: 1.3;
+}
+
+.about-page__desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #635936;
+}
+
+.about-page__hint {
+  margin-top: 40px;
+  font-size: 14px;
+  color: #6a6458;
+}
+
+.about-page__buttons {
+  margin-top: 24px;
+}
+
+.about-page__buttons .btn {
+  margin: 0 6px;
+}
+
+@media screen and (max-width: 1024px) {
+  .about-page__title {
+    font-size: 36px;
+  }
+
+  .about-page__img {
+    height: 300px;
+  }
+}
+
+/* 좁은 화면: 일반 스크롤로 내려 보고, 사진과 글을 세로로 쌓습니다. */
+@media screen and (max-width: 768px) {
+  .about-body {
+    height: auto;
+    overflow: auto;
+  }
+
+  .about-header {
+    position: static;
+  }
+
+  .about-dots {
+    display: none;
+  }
+
+  .about-page {
+    flex-direction: column;
+    height: auto;
+    min-height: 80vh;
+    padding: 56px 20px;
+  }
+
+  .about-page__img {
+    width: 100%;
+    height: 240px;
+    margin: 0 0 24px 0;
+  }
+
+  .about-page__title {
+    font-size: 30px;
+  }
+
+  .about-page__desc {
+    font-size: 16px;
+  }
+
+  .about-page__hint {
+    display: none;
+  }
+
+  .about-page__buttons .btn {
+    margin: 0 4px 8px;
+  }
+}
+/* --------------------- */

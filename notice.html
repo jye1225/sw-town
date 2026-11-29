@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- ------- 해인 작업 부분 ------- -->
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="author" content="16팀 SM TOWN · 이해인, 장예은, 조효원" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="공지사항 · 눈송이들의 취향이 만나는 곳, SM TOWN"
+    />
+    <title>공지사항 | SM TOWN</title>
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/notice.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">본문으로 바로 가기</a>
+    <div class="page page--content">
+      <header class="site-header site-header--compact">
+        <a href="index.html" class="logo">SM TOWN.</a>
+        <!-- ------- 예은 작업 부분: GROUP / MY PAGE 메뉴 링크 연결 ------- -->
+        <nav class="gnb gnb--compact">
+          <a href="index.html" class="gnb__link">HOME</a>
+          <a href="friend.html" class="gnb__link">FRIEND</a>
+          <a href="group.html" class="gnb__link">GROUP</a>
+          <a href="calendar.html" class="gnb__link">CALENDAR</a>
+          <a href="mypage.html" class="gnb__link">MY PAGE</a>
+          <a href="login.html" class="profile-btn" id="profile-btn">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+            </svg>
+          </a>
+        </nav>
+        <!-- --------------------- -->
+      </header>
+
+      <!-- ------- 해인 작업 부분: 본문 ------- -->
+      <div id="main-content" class="page-main page-main--padded notice-page">
+        <header class="page-intro">
+          <div>
+            <p class="eyebrow">NOTICE</p>
+            <h1>공지사항 · 자주 묻는 질문</h1>
+            <p class="page-description">
+              SM TOWN 소식과 자주 묻는 질문을 확인해 보세요.
+            </p>
+          </div>
+        </header>
+
+        <div class="chip-list notice-tabs">
+          <button type="button" class="chip chip--active" id="tab-notice">공지사항</button>
+          <button type="button" class="chip" id="tab-faq">자주 묻는 질문</button>
+        </div>
+
+        <!-- 공지사항 목록: notice.js가 notice.json을 불러와 채웁니다. -->
+        <section id="notice-section">
+          <ul class="notice-list" id="notice-list"></ul>
+        </section>
+
+        <!-- 자주 묻는 질문: 질문을 누르면 답이 펼쳐집니다. -->
+        <section id="faq-section" class="faq-section">
+          <input
+            type="search"
+            id="faq-search"
+            class="faq-search"
+            placeholder="궁금한 내용을 검색해 보세요"
+          />
+          <ul class="faq-list" id="faq-list"></ul>
+        </section>
+      </div>
+
+      <footer class="site-footer site-footer--compact">
+        <p>© 2026 SM TOWN. 모든 권리 보유.</p>
+        <p>
+          <a href="about.html">서비스 소개</a> ·
+          <a href="notice.html">공지사항</a> · SM TOWN 팀 | 대학 팀 프로젝트
+        </p>
+      </footer>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/notice.js"></script>
+  </body>
+</html>
+<!-- --------------------- -->
