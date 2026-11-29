@@ -12,11 +12,14 @@
 .trade-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
   gap: 16px;
   margin-top: 20px;
 }
 
 .trade-card {
+  display: flex;
+  flex-direction: column;
   padding: 0;
   overflow: hidden;
 }
@@ -35,13 +38,11 @@
   color: var(--color-muted);
 }
 
-.trade-body,
-.trade-form {
-  display: grid;
-  gap: 10px;
-}
-
 .trade-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
   padding: 16px;
   overflow-wrap: anywhere;
 }
@@ -50,9 +51,9 @@
   white-space: pre-wrap;
 }
 
-.trade-body .btn,
-.trade-form .btn {
-  justify-self: start;
+.trade-body .btn {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 .trade-body .btn:disabled {
@@ -61,6 +62,8 @@
 }
 
 .trade-form {
+  display: grid;
+  gap: 10px;
   max-width: 640px;
   margin-top: 24px;
   margin-left: auto;
@@ -72,6 +75,7 @@
 }
 
 .trade-form .btn {
+  justify-self: start;
   margin-top: 8px;
 }
 
