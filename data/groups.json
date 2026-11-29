@@ -8,7 +8,7 @@
       "deadline": "2026-12-04T18:00",
       "place": "잠실 종합운동장역",
       "capacity": 6,
-      "introduction": "야구를 잘 몰라도 좋아요. 응원과 간식을 함께 즐길 친구를 만나요.",
+      "introduction": "야구 초보 환영! 응원하고 간식을 함께 즐겨요~",
       "image": "images/group/baseball.svg",
       "participants": [
         {
@@ -34,7 +34,7 @@
       "deadline": "2026-12-04T20:00",
       "place": "숙대입구역 근처 북카페",
       "capacity": 5,
-      "introduction": "책 한 권과 좋아하는 문장을 가져와 서로의 취향을 나눠요.",
+      "introduction": "책 한 권을 같이 읽고, 생각을 나눠 주세요. 편하게 읽고 싶은 책을 가져오셔도 좋아요!",
       "image": "images/group/books.svg",
       "participants": [
         {
@@ -46,7 +46,7 @@
       ],
       "ownerName": "꽃송이",
       "ownerEmail": "",
-      "supplies": ["소개하고 싶은 책", "필기도구"],
+      "supplies": ["필기도구", "읽고 싶은 책(선택)"],
       "createdAt": "2026-11-20T12:00:00"
     },
     {
@@ -80,7 +80,7 @@
       "deadline": "2026-12-05T18:00",
       "place": "용산 전시 공간",
       "capacity": 4,
-      "introduction": "전시를 보고 마음에 남은 장면을 함께 이야기해요. 처음 만나는 친구도 환영해요.",
+      "introduction": "이번 달의 전시를 함께 즐기는 모임입니다. 카페 뒷풀이는 자유 참여!",
       "image": "images/group/art.svg",
       "participants": [
         {
@@ -118,7 +118,7 @@
       ],
       "ownerName": "꽃송이",
       "ownerEmail": "",
-      "supplies": ["카메라 또는 휴대폰", "충전한 배터리"],
+      "supplies": ["카메라 또는 휴대폰", "보조 배터리"],
       "createdAt": "2026-11-20T12:00:00"
     },
     {
@@ -129,7 +129,7 @@
       "deadline": "2026-11-30T11:00",
       "place": "숙명여자대학교 정문",
       "capacity": 8,
-      "introduction": "공강 한 시간, 학교 근처를 걸으며 가볍게 친해져요.",
+      "introduction": "이때 공강이신 분? 학교 근처를 걸으며 가볍게 친해져요.",
       "image": "images/group/walk.svg",
       "participants": [
         {

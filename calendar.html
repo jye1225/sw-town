@@ -4,10 +4,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="16팀 SM TOWN · 이해인, 장예은, 조효원" />
+    <meta name="author" content="16팀 SM TOWN | 이해인, 장예은, 조효원" />
     <meta
       name="description"
-      content="만남 기록 캘린더 · 눈송이들의 취향이 만나는 곳, SM TOWN"
+      content="만남 기록 캘린더 / 눈송이들의 취향이 만나는 곳, SM TOWN"
     />
     <title>만남 기록 캘린더 | SM TOWN</title>
     <link rel="stylesheet" href="css/common.css" />
@@ -26,19 +26,13 @@
           <a href="index.html" class="gnb__link">HOME</a>
           <a href="friend.html" class="gnb__link">FRIEND</a>
           <a href="group.html" class="gnb__link">GROUP</a>
-          <a
-            href="calendar.html"
-            class="gnb__link is-active"
-            >CALENDAR</a
-          >
+          <a href="calendar.html" class="gnb__link is-active">CALENDAR</a>
           <a href="trade.html" class="gnb__link">TRADE</a>
-          <a href="mypage.html" class="gnb__link">MY PAGE</a>
-          <a href="login.html" class="profile-btn" id="profile-btn">
-            <svg class="icon" viewBox="0 0 24 24">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-            </svg>
-          </a>
+          <!-- 해인 작업 부분, 다크 모드 켜기/끄기, 로그인/로그아웃 -->
+          <a href="mypage.html" class="gnb__link" id="nav-mypage">MY PAGE</a>
+          <a href="login.html" class="account-link" id="nav-login" value="calendar.html">LOGIN</a>
+          <button type="button" class="theme-btn" id="theme-toggle" title="다크 모드">⏾</button>
+          <!-- --------------------- -->
         </nav>
       </header>
       <div
@@ -47,7 +41,6 @@
       >
         <header class="page-intro">
           <div>
-            <p class="eyebrow">OUR LOG</p>
             <h1>만남 기록 캘린더</h1>
             <p class="page-description">
               친구와 함께한 순간을 다시 만나보세요. 사진이 있는 날짜를 선택하면
@@ -55,11 +48,11 @@
             </p>
           </div>
           <a href="record-write.html" class="btn btn--sm btn--primary btn--inline" id="write-btn"
-            >+ 기록 남기기</a
+            >기록 남기기</a
           >
         </header>
 
-        <!-- 이번 달 요약: calendar.js가 숫자를 채웁니다. -->
+        <!-- 이번 달 요약 -->
         <section class="calendar-summary">
           <div class="summary-item">
             <p class="summary-item__label">이번 달 만난 날</p>
@@ -98,23 +91,17 @@
               <li>금<span class="weekday-suffix">요일</span></li>
               <li>토<span class="weekday-suffix">요일</span></li>
             </ol>
-            <!-- 날짜 칸은 calendar.js가 Date 객체로 계산해서 만듭니다. -->
             <ol class="calendar__days" id="calendar-days"></ol>
           </div>
         </section>
 
         <!-- 선택한 날짜의 기록 -->
-        <section class="record-detail" id="record-detail">
-          <p class="muted">사진이 있는 날짜를 선택하면 기록이 열려요.</p>
-        </section>
+        <section class="record-detail" id="record-detail"></section>
       </div>
 
       <footer class="site-footer site-footer--compact">
-        <p>© 2026 SM TOWN. 모든 권리 보유.</p>
-        <p>
-          <a href="about.html">서비스 소개</a> ·
-          <a href="notice.html">공지사항</a> · SM TOWN 팀 | 대학 팀 프로젝트
-        </p>
+        <p>© 2026 SM TOWN</p>
+        <p><a href="about.html">SM Town 소개</a> | <a href="notice.html">공지사항과 FAQ</a></p>
       </footer>
     </div>
 

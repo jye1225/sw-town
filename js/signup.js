@@ -1,5 +1,5 @@
 // ------- 해인 작업 부분 -------
-// 회원가입: 입력을 확인하고 회원 목록(users)을 localStorage에 저장합니다. (13주 회원가입 예제)
+/* 가입 */
 
 const signupForm = document.getElementById("signup-form");
 const signupError = document.getElementById("signup-error");
@@ -10,7 +10,6 @@ function showError(message) {
   signupError.style.display = "block";
 }
 
-// 빈칸과 이메일 형식은 HTML의 required, type="email"이 먼저 확인합니다.
 signupForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -47,10 +46,10 @@ signupForm.addEventListener("submit", (event) => {
   saveUsers(users);
   login(newUser);
 
-  // 폼을 숨기고 가입 완료 화면을 보여 줍니다.
   signupForm.style.display = "none";
   document.getElementById("signup-complete-title").innerText =
     `${nickname}님, 가입을 환영해요!`;
   signupComplete.style.display = "flex";
 });
 // ---------------------
+

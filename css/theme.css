@@ -1,29 +1,31 @@
 /* ------- 예은 작업 부분: 다크모드 공통 색상 ------- */
 .dark-mode {
-  --color-bg: #242823;
-  --color-surface: #30362e;
-  --color-paper: #282e27;
-  --color-border: #58614f;
+  /* ------- 해인 작업 부분: 컬러 팔레트 수정 ------- */
+  --color-bg: #2f2f30;
+  --color-surface: #3a3a3c;
+  --color-paper: #343436;
+  --color-border: #505052;
   --color-text: #f2eee3;
   --color-text-sub: #ddd8c8;
-  --color-muted: #c6c9b9;
+  --color-muted: #c4c0b6;
   --color-brand: #e2ba8f;
-  --color-active: #4d5d40;
-  --color-active-border: #889b70;
-  --color-surface-strong: #404a37;
-  --color-surface-sunken: #37402f;
-  --color-primary: #53663f;
-  --color-primary-hover: #647b4b;
-  --color-olive-light: #3e4e32;
+  --color-active: #55503f;
+  --color-active-border: #807658;
+  --color-surface-strong: #48484a;
+  --color-surface-sunken: #404042;
+  --color-primary: #5d5747;
+  --color-primary-hover: #6e6755;
+  --color-olive-light: #45443c;
   --color-olive-dark: #edf0df;
-  --color-time-free: #3b5032;
-  --color-time-course: #414936;
-  --color-time-shared: #53663f;
+  --color-time-free: #3a3a3c;
+  --color-time-course: #55503f;
+  --color-time-shared: #6b6350;
   --color-time-shared-text: #fff;
   --color-warm-light: #584536;
   --color-warm-dark: #f3e3cf;
-  --color-sage-light: #354d43;
+  --color-sage-light: #3f4743;
   --color-sage-dark: #e5eee7;
+  /* --------------------- */
 }
 .dark-mode body,
 .dark-mode .page {
@@ -131,5 +133,68 @@
 .dark-mode .btn:hover,
 .dark-mode .chip:hover {
   background: var(--color-surface-strong);
+}
+/* --------------------- */
+
+/* ------- 해인 작업 부분 ------- */
+.dark-mode #nav-login,
+.dark-mode .today-list__time,
+.dark-mode .today-list a {
+  color: var(--color-brand);
+}
+.dark-mode .trade-item__link,
+.dark-mode .today-box {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.dark-mode .trade-item__photo--empty {
+  background: var(--color-active);
+  color: var(--color-muted);
+}
+.dark-mode .trade-item__place,
+.dark-mode .today-date,
+.dark-mode .weather__text {
+  color: var(--color-muted);
+}
+.dark-mode .today-list li {
+  border-color: var(--color-border);
+}
+.dark-mode .theme-btn {
+  border-color: var(--color-border);
+}
+.dark-mode .theme-btn:hover {
+  background: var(--color-surface-strong);
+}
+.dark-mode .place-modal__box {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.dark-mode .home-divider,
+.dark-mode .weather__hours,
+.dark-mode .notice-preview__link {
+  border-color: var(--color-border);
+}
+.dark-mode .notice-preview {
+  border-color: var(--color-text);
+}
+.dark-mode .weather-box {
+  background-image: linear-gradient(var(--color-surface), var(--color-olive-light));
+}
+.dark-mode .weather__stats li {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.dark-mode .weather__desc,
+.dark-mode .weather__range,
+.dark-mode .weather__hour,
+.dark-mode .weather__stats span,
+.dark-mode .weather__error,
+.dark-mode .notice-preview__date {
+  color: var(--color-muted);
+}
+.dark-mode .weather__hour strong {
+  color: var(--color-text);
+}
+.dark-mode .place-modal__count {
+  color: var(--color-muted);
 }
 /* --------------------- */

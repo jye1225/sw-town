@@ -171,13 +171,13 @@ function createSaveButton(group) {
   const button = createElement(
     "button",
     "save-group",
-    saved ? "찜 취소" : "찜하기",
+    saved ? "♥ 찜 취소" : "♡ 찜하기",
   );
   button.type = "button";
   button.addEventListener("click", function () {
     if (toggleSavedGroup(group.id)) {
       const selected = getSavedGroupIds().indexOf(group.id) !== -1;
-      button.textContent = selected ? "찜 취소" : "찜하기";
+      button.textContent = selected ? "♥ 찜 취소" : "♡ 찜하기";
     }
   });
   return button;

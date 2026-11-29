@@ -79,7 +79,7 @@
   text-decoration: underline;
 }
 
-/* 가입 완료, 로그인 상태 화면: 처음에는 숨기고 JS가 보여 줍니다. */
+/* 가입 완료, 로그인 상태 */
 .auth-complete {
   display: none;
   align-items: center;

@@ -1,5 +1,5 @@
-// ------- 해인 작업 부분 -------
-// 회원 정보와 로그인 상태를 localStorage에 저장하고 불러옵니다. (13주 로그인, 회원가입 예제)
+/* ------- 해인 작업 부분 -------*/
+/* 회원 정보 관리, 로컬 */
 
 function getUsers() {
   return JSON.parse(localStorage.getItem("users")) || [];
@@ -22,18 +22,64 @@ function logout() {
   localStorage.removeItem("loginUser");
 }
 
-// 로그인하면 헤더의 프로필 버튼이 마이페이지로 연결됩니다.
-function updateHeader() {
-  const profileBtn = document.getElementById("profile-btn");
-  const user = getLoginUser();
+function rememberReturnPage() {
+  const loginLink = document.getElementById("nav-login");
+  if (!loginLink) {
+    return;
+  }
+  loginLink.addEventListener("click", () => {
+    localStorage.setItem("returnPage", loginLink.getAttribute("value"));
+  });
+}
 
-  if (!profileBtn || !user) {
+rememberReturnPage();
+
+/*헤더 메뉴 */
+function updateHeader() {
+  const myPageLink = document.getElementById("nav-mypage");
+  const loginLink = document.getElementById("nav-login");
+
+  if (!myPageLink || !loginLink) {
     return;
   }
 
-  profileBtn.setAttribute("href", "mypage.html");
-  profileBtn.setAttribute("title", user.nickname + "님의 마이페이지");
+  if (getLoginUser()) {
+    myPageLink.style.display = "flex";
+    loginLink.style.display = "none";
+  } else {
+    myPageLink.style.display = "none";
+    loginLink.style.display = "flex";
+  }
 }
 
 updateHeader();
+
+/* 다크 모드 버튼 */
+
+function setupThemeButton() {
+  const themeButton = document.getElementById("theme-toggle");
+  if (!themeButton) {
+    return;
+  }
+
+  function showIcon() {
+    if (localStorage.getItem("sm-town-theme") === "dark") {
+      themeButton.innerText = "☼";
+      themeButton.setAttribute("title", "라이트 모드");
+    } else {
+      themeButton.innerText = "⏾";
+      themeButton.setAttribute("title", "다크 모드");
+    }
+  }
+
+  themeButton.addEventListener("click", () => {
+    const isDark = localStorage.getItem("sm-town-theme") === "dark";
+    setTheme(!isDark);
+    showIcon();
+  });
+
+  showIcon();
+}
+
+setupThemeButton();
 // ---------------------

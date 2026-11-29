@@ -8,7 +8,7 @@
   margin-bottom: 32px;
 }
 
-/* 이번 달 요약: 3개를 가로로 나란히 */
+/* 이번 달 요약 */
 .calendar-summary {
   display: flex;
   margin-bottom: 24px;
@@ -71,7 +71,7 @@
   font-weight: 700;
 }
 
-/* 달력: 한 줄에 7칸씩 (100% ÷ 7 = 약 14.28%) */
+/* 달력 */
 .calendar {
   margin-bottom: 32px;
   overflow: hidden;
@@ -118,13 +118,12 @@
   margin-bottom: 4px;
 }
 
-/* 오늘 날짜는 숫자를 브랜드 색으로 표시합니다. */
 .day--today .day__number {
   color: #855936;
   font-weight: 700;
 }
 
-/* 기록이 있는 날짜: 칸 전체가 버튼입니다. */
+/* 기록이 있는 날짜(버튼) */
 .day .day__link {
   display: block;
   width: 100%;
@@ -230,6 +229,7 @@
 .login-notice {
   display: none;
   max-width: 720px;
+  margin: 0 auto;
   padding: 28px;
   border: 1px solid #dcd8d0;
   border-radius: 12px;
@@ -242,6 +242,7 @@
 
 .record-form {
   max-width: 720px;
+  margin: 0 auto;
   padding: 28px;
   border: 1px solid #dcd8d0;
   border-radius: 12px;
@@ -291,7 +292,35 @@
   font-size: 15px;
 }
 
-/* 사진 선택 미리보기 */
+.record-write-page .page-intro {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.add-row {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.add-row .form-row__input {
+  flex-grow: 1;
+  width: auto;
+  margin: 0 8px 0 0;
+}
+
+.add-row .btn {
+  height: 48px;
+}
+
+.form-row__file {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* 사진 미리보기 */
 .photo-preview {
   width: 160px;
   height: 160px;
@@ -312,7 +341,7 @@
   margin-bottom: 16px;
 }
 
-/* 반응형 (7주 미디어 쿼리: 1024px, 768px 기준) */
+/* 반응형 */
 @media screen and (max-width: 1024px) {
   .day {
     height: 130px;
@@ -346,7 +375,6 @@
     font-size: 22px;
   }
 
-  /* 요일은 "일, 월, 화"처럼 한 글자만 보여 줍니다. */
   .weekday-suffix,
   .day__count {
     display: none;

@@ -22,8 +22,11 @@
           <a href="group.html" class="gnb__link">GROUP</a>
           <a href="calendar.html" class="gnb__link">CALENDAR</a>
           <a href="trade.html" class="gnb__link">TRADE</a>
-          <a href="mypage.html" class="gnb__link is-active">MY PAGE</a>
-          <a href="login.html" class="account-link" id="profile-btn">로그인</a>
+          <!-- 해인 작업 부분, 다크 모드 켜기/끄기, 로그인/로그아웃 -->
+          <a href="mypage.html" class="gnb__link is-active" id="nav-mypage">MY PAGE</a>
+          <a href="login.html" class="account-link" id="nav-login" value="profile-edit.html">LOGIN</a>
+          <!-- --------------------- -->
+          <button type="button" class="theme-btn" id="theme-toggle" title="다크 모드">⏾</button>
         </nav>
       </header>
       <main class="page-main member-main">
@@ -106,7 +109,7 @@
           <section class="panel">
             <fieldset>
               <legend>관심사 선택</legend>
-              <p class="muted">좋아하는 것을 여러 개 골라 주세요.</p>
+              <p class="muted">좋아하는 것을 모두 골라 주세요.</p>
               <div class="interest-choices">
                 <label class="interest-option"
                   ><input type="checkbox" name="interests" value="독서" />
@@ -178,8 +181,8 @@
         </form>
       </main>
       <footer class="site-footer site-footer--compact">
-        <p>2026 SM TOWN.</p>
-        <a href="notice.html">공지사항과 자주 묻는 질문</a>
+        <p>© 2026 SM TOWN</p>
+        <p><a href="about.html">SM Town 소개</a> | <a href="notice.html">공지사항과 FAQ</a></p>
       </footer>
     </div>
     <script src="js/auth.js"></script>

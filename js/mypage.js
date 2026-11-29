@@ -81,17 +81,38 @@ function showMyGroups() {
     if (selectedGroupTab === "created") return group.ownerEmail === user.email;
     return hasJoinedGroup(group);
   });
-  renderGroupCards(
-    myGroupsList,
-    groups,
-    getCurrentUser()
-      ? "아직 모임이 없어요. 좋아하는 모임을 찾아보세요."
-      : "로그인하면 내 모임을 모아 볼 수 있어요.",
-  );
+  // ------- 해인 작업 부분: 대표 이미지, 이름, 장소, 시간만 보여 주는 간단한 목록 -------
+  myGroupsList.innerHTML = "";
+  if (groups.length === 0) {
+    let emptyText = "로그인하면 내 모임을 모아 볼 수 있어요.";
+    if (getCurrentUser()) {
+      emptyText = "아직 모임이 없어요. 좋아하는 모임을 찾아보세요.";
+    }
+    myGroupsList.appendChild(createElement("li", "empty-state", emptyText));
+  }
+  for (let i = 0; i < groups.length; i++) {
+    const item = createElement("li", "my-group");
+    const link = createElement("a", "my-group__link");
+    link.setAttribute("href", "group-detail.html#" + groups[i].id);
+
+    const image = createElement("img", "my-group__img");
+    image.setAttribute("src", groups[i].image);
+    image.setAttribute("alt", groups[i].name + " 대표 이미지");
+
+    const body = createElement("div", "my-group__body");
+    body.appendChild(createElement("strong", "my-group__name", groups[i].name));
+    body.appendChild(createElement("span", "my-group__meta", "장소 · " + groups[i].place));
+    body.appendChild(
+      createElement("span", "my-group__meta", "시간 · " + groups[i].date.replace("T", " ")),
+    );
+
+    link.appendChild(image);
+    link.appendChild(body);
+    item.appendChild(link);
+    myGroupsList.appendChild(item);
+  }
+  // ---------------------
 }
-myGroupsList.addEventListener("click", function (event) {
-  if (event.target.classList.contains("save-group")) showMyGroups();
-});
 for (let j = 0; j < groupTabButtons.length; j++) {
   groupTabButtons[j].addEventListener("click", function (event) {
     selectedGroupTab = event.currentTarget.value;
@@ -138,29 +159,37 @@ function showActivity(groups) {
       description: "직접 소모임을 만들었어요",
     },
   ];
+  // ------- 해인 작업 부분: 게임 도전과제 느낌으로 ------- //
   const list = document.getElementById("badge-list");
   for (let i = 0; i < badges.length; i++) {
-    const badge = createElement(
-      "li",
-      badges[i].done ? "activity-badge earned" : "activity-badge",
-    );
-    badge.appendChild(createElement("strong", "", badges[i].title));
-    badge.appendChild(
-      createElement(
-        "span",
-        "",
-        badges[i].done ? badges[i].description : "아직 획득하지 않았어요",
-      ),
-    );
+    let badgeClass = "activity-badge";
+    let badgeText = "아직 획득하지 않았어요";
+    if (badges[i].done) {
+      badgeClass = "activity-badge earned";
+      badgeText = badges[i].description;
+    }
+    const badge = createElement("li", badgeClass);
+    badge.setAttribute("title", badgeText);
+
+    const icon = createElement("img", "badge-icon");
+    icon.setAttribute("src", "images/badge/16_badge_" + (i + 1) + ".png");
+    icon.setAttribute("alt", badges[i].title + " 배지");
+   /* 임시로 비워둠 */
+    const emptyIcon = createElement("span", "badge-icon badge-icon--empty", i + 1);
+    icon.addEventListener("error", function () {
+      icon.style.display = "none";
+      emptyIcon.style.display = "block";
+    });
+
+    badge.appendChild(icon);
+    badge.appendChild(emptyIcon);
+    badge.appendChild(createElement("strong", "badge-title", badges[i].title));
+    badge.appendChild(createElement("span", "badge-desc", badgeText));
     list.appendChild(badge);
   }
+  // ---------------------
   showMyGroups();
 }
 loadGroups(showActivity);
 
-const themeToggle = document.getElementById("dark-mode");
-themeToggle.checked = document.documentElement.classList.contains("dark-mode");
-themeToggle.addEventListener("change", function () {
-  setTheme(themeToggle.checked);
-});
 // ---------------------

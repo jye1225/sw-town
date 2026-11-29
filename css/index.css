@@ -52,11 +52,11 @@
   font-weight: 700;
 }
 
-/* 친구 찾기, 소모임 찾기 카드: 2개를 가로로 나란히 */
+/* 친구 찾기, 소모임 찾기 카드 */
 .feature-list {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 40px;
+  margin-bottom: 8px;
 }
 
 .feature-card {
@@ -81,14 +81,14 @@
   opacity: 0.85;
 }
 
-/* 사진 위 글자: 아래쪽에 반투명한 검은 상자를 깔아서 잘 읽히게 합니다. */
+/* 그라데이션과 글자 */
 .feature-card__body {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 24px;
-  background-color: rgba(0, 0, 0, 0.5);
+  padding: 60px 24px 24px;
+  background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.85));
   color: #fff;
 }
 
@@ -103,9 +103,15 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* 섹션 공통 */
 .home-section {
-  margin-bottom: 40px;
+  margin-bottom: 56px;
+}
+
+/* 큰 구역 사이의 구분선 */
+.home-divider {
+  margin: 48px 0;
+  border: none;
+  border-top: 1px solid #dcd8d0;
 }
 
 .home-section__head {
@@ -136,7 +142,7 @@
   text-decoration: underline;
 }
 
-/* 핫플레이스: 3개를 가로로 나란히 */
+/* 핫플레이스 */
 .place-list {
   display: flex;
   margin-top: 8px;
@@ -144,7 +150,7 @@
 }
 
 .place-item {
-  width: 32%;
+  width: 23.5%;
   margin-right: 2%;
 }
 
@@ -155,7 +161,8 @@
 .place-card {
   position: relative;
   display: block;
-  height: 180px;
+  height: 20.2vw;
+  max-height: 291px;
   overflow: hidden;
   border-radius: 10px;
 }
@@ -191,8 +198,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 12px 16px 14px;
-  background-color: rgba(0, 0, 0, 0.5);
+  padding: 32px 16px 14px;
+  background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75));
   color: #fff;
 }
 
@@ -206,7 +213,7 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* 공강 활동 제안: 3개를 가로로 나란히 */
+/* 공강 활동 제안 */
 .idea-list {
   display: flex;
   list-style: none;
@@ -256,7 +263,250 @@
   color: #635936;
 }
 
-/* 회원가입 안내: 왼쪽 갈색 선은 border-left로 그립니다. */
+/* 지금 나눔 중인 물건 */
+.trade-preview {
+  display: flex;
+  list-style: none;
+}
+
+.trade-item {
+  width: 32%;
+  margin-right: 2%;
+}
+
+.trade-item:last-child {
+  margin-right: 0;
+}
+
+.trade-item__link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #dcd8d0;
+  border-radius: 10px;
+  background-color: #f8f6f2;
+  transition: border-color 0.2s;
+}
+
+.trade-item__link:hover {
+  border-color: #855936;
+}
+
+.trade-item__photo {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.trade-item__photo--empty {
+  background-color: #dbddbd;
+  color: #6a6458;
+  font-size: 14px;
+  line-height: 140px;
+  text-align: center;
+}
+
+.trade-item__name {
+  display: block;
+  padding: 12px 16px 2px;
+  font-size: 16px;
+}
+
+.trade-item__place {
+  display: block;
+  padding: 0 16px 12px;
+  font-size: 13px;
+  color: #635936;
+}
+
+/* 오늘의 강의, 오늘의 날씨 */
+.today-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 56px;
+}
+
+.today-box {
+  width: 49%;
+  margin-bottom: 0;
+  padding: 20px;
+  border: 1px solid #dcd8d0;
+  border-radius: 10px;
+  background-color: #f8f6f2;
+}
+
+.today-date {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #635936;
+}
+
+.today-list {
+  list-style: none;
+  font-size: 15px;
+}
+
+.today-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #dcd8d0;
+}
+
+.today-list li:last-child {
+  border-bottom: none;
+}
+
+.today-list a {
+  color: #855936;
+  text-decoration: underline;
+}
+
+.today-list__time {
+  display: inline-block;
+  width: 64px;
+  font-weight: 700;
+  color: #855936;
+}
+
+/* 날씨 위젯 */
+.weather-box {
+  background-image: linear-gradient(#f8f6f2, #e6e8d8);
+}
+
+.weather__main {
+  display: flex;
+  align-items: center;
+}
+
+.weather__icon {
+  margin-right: 14px;
+  font-size: 52px;
+}
+
+.weather__now {
+  flex-grow: 1;
+}
+
+.weather__temp {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.weather__desc {
+  font-size: 15px;
+  color: #635936;
+}
+
+.weather__range {
+  font-size: 14px;
+  text-align: right;
+  color: #635936;
+}
+
+.weather__stats {
+  display: flex;
+  margin: 16px 0 12px;
+  list-style: none;
+}
+
+.weather__stats li {
+  width: 23.5%;
+  margin-right: 2%;
+  padding: 8px 4px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.weather__stats li:last-child {
+  margin-right: 0;
+}
+
+.weather__stats span {
+  display: block;
+  font-size: 12px;
+  color: #6a6458;
+}
+
+.weather__stats strong {
+  font-size: 15px;
+}
+
+.weather__hours {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #dcd8d0;
+  list-style: none;
+}
+
+.weather__hour {
+  width: 20%;
+  font-size: 13px;
+  text-align: center;
+  color: #635936;
+}
+
+.weather__hour span,
+.weather__hour strong {
+  display: block;
+}
+
+.weather__hour-icon {
+  margin: 2px 0;
+  font-size: 22px;
+}
+
+.weather__hour strong {
+  font-size: 15px;
+  color: #2f2f30;
+}
+
+.weather__error {
+  font-size: 14px;
+  color: #635936;
+}
+
+/* 공지사항, 자주 묻는 질문 */
+.notice-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 56px;
+}
+
+.notice-box {
+  width: 49%;
+  margin-bottom: 0;
+}
+
+.notice-preview {
+  border-top: 2px solid #2f2f30;
+  list-style: none;
+}
+
+.notice-preview__link {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px solid #dcd8d0;
+  font-size: 15px;
+}
+
+.notice-preview__link:hover .notice-preview__title {
+  color: #855936;
+  text-decoration: underline;
+}
+
+.notice-preview__title {
+  margin-right: 12px;
+}
+
+.notice-preview__date {
+  font-size: 13px;
+  white-space: nowrap;
+  color: #6a6458;
+}
+
+/* 회원가입 안내 */
 .guide {
   padding-left: 16px;
   border-left: 4px solid #855936;
@@ -284,7 +534,7 @@
   text-decoration: underline;
 }
 
-/* 반응형 (7주 미디어 쿼리: 1024px, 768px 기준) */
+/* 반응형 */
 @media screen and (max-width: 1024px) {
   .hero__title {
     font-size: 34px;
@@ -304,6 +554,11 @@
   .place-item:nth-child(2n),
   .idea-list li:nth-child(2n) {
     margin-right: 0;
+  }
+
+  .place-card {
+    height: 42vw;
+    max-height: none;
   }
 }
 
@@ -338,20 +593,32 @@
     font-size: 14px;
   }
 
-  .place-item,
-  .idea-list li {
+  .idea-list li,
+  .trade-item {
     width: 100%;
     margin-right: 0;
     margin-bottom: 12px;
   }
 
-  .place-card {
-    height: 140px;
+  .trade-preview,
+  .today-row,
+  .notice-row {
+    flex-direction: column;
   }
-}
-/* --------------------- */
 
-/* ------- 해인 작업 부분 ------- */
+  .notice-box {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .today-box {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+
+}
+
 /* 핫플레이스 페이지 (hotplace.html) */
 .hotplace-page {
   word-break: keep-all;
@@ -376,7 +643,7 @@
   font-size: 14px;
 }
 
-/* 장소 카드: 3개씩 줄 바꿈 */
+/* 장소 카드 */
 .hotplace-list {
   display: flex;
   flex-wrap: wrap;
@@ -445,6 +712,91 @@
 
   .hotplace-search {
     width: 100%;
+  }
+}
+
+/* 핫플레이스 상세 팝업 (place-modal.js) */
+.place-modal {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.place-modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  background-color: #f8f6f2;
+}
+
+.place-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 16px;
+}
+
+.place-modal__img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.place-modal__body {
+  padding: 22px 24px 24px;
+}
+
+.place-modal__name {
+  margin: 10px 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.place-modal__desc {
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.place-modal__count {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #635936;
+}
+
+.place-modal__links .btn {
+  margin-right: 8px;
+}
+
+/* 살짝 흐려지게 만들기 */
+.detail-open {
+  transition: opacity 0.2s;
+}
+
+.detail-open:hover {
+  opacity: 0.8;
+}
+
+@media screen and (max-width: 768px) {
+  .place-modal__img {
+    height: 200px;
   }
 }
 /* --------------------- */

@@ -1,0 +1,420 @@
+/* ------- 해인 작업 부분 ------- */
+/* 만남 기록 캘린더 (calendar.html) */
+.calendar-page {
+  word-break: keep-all;
+}
+
+.calendar-page .page-intro {
+  margin-bottom: 32px;
+}
+
+/* 이번 달 요약 */
+.calendar-summary {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.summary-item {
+  width: 32%;
+  margin-right: 2%;
+  padding: 18px 20px;
+  border: 1px solid #dcd8d0;
+  border-radius: 10px;
+  background-color: #f8f6f2;
+}
+
+.summary-item:last-child {
+  margin-right: 0;
+}
+
+.summary-item__label {
+  font-size: 14px;
+  color: #635936;
+}
+
+.summary-item__value {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 친구 필터 */
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.calendar-toolbar label {
+  margin-right: 12px;
+}
+
+.calendar-toolbar__select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #dcd8d0;
+  border-radius: 8px;
+  background-color: #f8f6f2;
+}
+
+/* 월 이동 */
+.month-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.month-nav__current {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* 달력 */
+.calendar {
+  margin-bottom: 32px;
+  overflow: hidden;
+  border: 1px solid #dcd8d0;
+  border-radius: 12px;
+}
+
+.calendar__weekdays,
+.calendar__days {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.calendar__weekdays li {
+  width: 14.28%;
+  height: 42px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 42px;
+  text-align: center;
+}
+
+.day {
+  width: 14.28%;
+  height: 225px;
+  padding: 10px;
+  border-top: 1px solid #dcd8d0;
+  border-right: 1px solid #dcd8d0;
+  background-color: #f8f6f2;
+  font-size: 15px;
+}
+
+.day:nth-child(7n) {
+  border-right: none;
+}
+
+.day--empty {
+  background-color: transparent;
+}
+
+.day__number {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.day--today .day__number {
+  color: #855936;
+  font-weight: 700;
+}
+
+.day .day__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+  text-align: left;
+}
+
+.day .day__link:hover {
+  background-color: #dbddbd;
+}
+
+/* 선택한 날짜 */
+.day .day__link--selected {
+  border-color: #635936;
+  font-weight: 700;
+}
+
+.day--record {
+  padding: 4px;
+}
+
+.day__photo {
+  width: 100%;
+  height: 150px;
+  border-radius: 8px;
+  background-color: #fff;
+  object-fit: cover;
+}
+
+.day__count {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #635936;
+}
+
+/* 선택한 날짜의 기록 */
+.record-detail {
+  padding: 24px;
+  border: 1px solid #dcd8d0;
+  border-radius: 12px;
+  background-color: #f8f6f2;
+}
+
+.record-detail__date {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.record__photo {
+  width: 244px;
+  height: 244px;
+  margin-right: 28px;
+  border: 1px solid #dcd8d0;
+  border-radius: 8px;
+  background-color: #dcd8d0;
+  object-fit: cover;
+}
+
+.record__title {
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.record__meta {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #635936;
+}
+
+.record__friend {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.record__memo {
+  font-size: 16px;
+}
+
+/* 내가 쓴 기록의 수정, 삭제 버튼 */
+.record__actions {
+  margin-top: 16px;
+}
+
+.record__actions .btn {
+  margin-right: 8px;
+}
+
+/* 만남 기록 작성 (record-write.html) */
+.login-notice {
+  display: none;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid #dcd8d0;
+  border-radius: 12px;
+  background-color: #f8f6f2;
+}
+
+.login-notice p {
+  margin-bottom: 16px;
+}
+
+.record-form {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid #dcd8d0;
+  border-radius: 12px;
+  background-color: #f8f6f2;
+}
+
+.form-row {
+  margin-bottom: 24px;
+  border: none;
+}
+
+.form-row__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.form-row__input {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 8px;
+  padding: 0 14px;
+  border: 1px solid #dcd8d0;
+  border-radius: 8px;
+  background-color: #fffdf9;
+  font-size: 16px;
+}
+
+.form-row__input:focus {
+  border-color: #635936;
+}
+
+.form-row__textarea {
+  height: 120px;
+  padding: 14px;
+}
+
+/* 친구 선택 체크박스 */
+.check-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.check-item {
+  margin-right: 20px;
+  font-size: 15px;
+}
+
+.record-write-page .page-intro {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.add-row {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.add-row .form-row__input {
+  flex-grow: 1;
+  width: auto;
+  margin: 0 8px 0 0;
+}
+
+.add-row .btn {
+  height: 48px;
+}
+
+.form-row__file {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* 사진 미리보기 */
+.photo-preview {
+  width: 160px;
+  height: 160px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.record-form__buttons {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.record-form__buttons .btn {
+  margin-left: 10px;
+}
+
+.record-form .form-error {
+  margin-bottom: 16px;
+}
+
+/* 반응형 */
+@media screen and (max-width: 1024px) {
+  .day {
+    height: 130px;
+  }
+
+  .day__photo {
+    height: 70px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .summary-item {
+    padding: 12px;
+  }
+
+  .summary-item__label {
+    font-size: 12px;
+  }
+
+  .summary-item__value {
+    font-size: 15px;
+  }
+
+  .month-nav .btn {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .month-nav__current {
+    font-size: 22px;
+  }
+
+  .weekday-suffix,
+  .day__count {
+    display: none;
+  }
+
+  .day {
+    height: 70px;
+    padding: 4px;
+    font-size: 14px;
+  }
+
+  .day .day__link {
+    padding: 2px;
+  }
+
+  .day__photo {
+    height: 32px;
+    border-radius: 4px;
+  }
+
+  .record-detail {
+    padding: 20px;
+  }
+
+  .record-detail__date {
+    font-size: 20px;
+  }
+
+  .record {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .record__photo {
+    width: 100%;
+    height: 280px;
+    margin: 0 0 16px 0;
+  }
+
+  .record-form {
+    padding: 20px;
+  }
+}
+/* --------------------- */

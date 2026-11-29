@@ -1,5 +1,5 @@
 // ------- 해인 작업 부분 -------
-// 공지사항, 자주 묻는 질문: notice.json을 불러와 목록을 만듭니다.
+/* 공지와 faq */
 
 const noticeList = document.getElementById("notice-list");
 const faqList = document.getElementById("faq-list");
@@ -23,8 +23,7 @@ fetch("data/notice.json")
     noticeList.innerHTML = "<li>공지사항을 불러오지 못했어요.</li>";
   });
 
-// 글자 안에 검색어가 들어 있는지 확인합니다.
-// replace로 검색어를 지웠을 때 글자가 달라지면 검색어가 들어 있는 것입니다.
+
 function hasKeyword(text, keyword) {
   if (keyword === "") {
     return true;
@@ -32,7 +31,7 @@ function hasKeyword(text, keyword) {
   return text.replace(keyword, "") !== text;
 }
 
-// 1. 공지사항: 제목을 누르면 내용이 펼쳐지고 다시 누르면 접힙니다.
+/* 공지사항 */
 function showNotices(notices) {
   let html = "";
   for (let i = 0; i < notices.length; i++) {
@@ -50,7 +49,7 @@ function showNotices(notices) {
   addToggleEvents("#notice-list .notice-item__head");
 }
 
-// 2. 자주 묻는 질문: 검색어가 들어간 질문과 답만 보여 줍니다.
+/* faq */
 function showFaqs() {
   const keyword = faqSearch.value;
   let html = "";
@@ -77,8 +76,6 @@ function showFaqs() {
   addToggleEvents("#faq-list .notice-item__head");
 }
 
-// 제목 버튼마다 펼치기, 접기 이벤트를 붙입니다.
-// 버튼의 value에 적힌 id로 내용(p)을 찾습니다.
 function addToggleEvents(selector) {
   const heads = document.querySelectorAll(selector);
   for (const head of heads) {
@@ -95,7 +92,6 @@ function addToggleEvents(selector) {
 
 faqSearch.addEventListener("keyup", showFaqs);
 
-// 3. 탭: 공지사항과 자주 묻는 질문 중 하나만 보여 줍니다.
 function showTab(name) {
   if (name === "notice") {
     noticeSection.style.display = "block";
@@ -112,5 +108,11 @@ function showTab(name) {
 
 tabNotice.addEventListener("click", () => showTab("notice"));
 tabFaq.addEventListener("click", () => showTab("faq"));
-showTab("notice");
+
+if (localStorage.getItem("noticeTab") === "faq") {
+  showTab("faq");
+} else {
+  showTab("notice");
+}
+localStorage.removeItem("noticeTab");
 // ---------------------

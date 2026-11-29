@@ -19,19 +19,17 @@
     <div class="page page--content">
       <header class="site-header site-header--compact">
         <a class="logo" href="index.html">SM TOWN.</a>
-        <nav class="gnb gnb--compact" aria-label="주요 메뉴">
-          <a class="gnb__link" href="index.html">HOME</a>
-          <a class="gnb__link" href="friend.html">FRIEND</a>
-          <a class="gnb__link" href="group.html">GROUP</a>
-          <a class="gnb__link" href="calendar.html">CALENDAR</a>
-          <a class="gnb__link is-active" href="trade.html" aria-current="page">TRADE</a>
-          <a class="gnb__link" href="mypage.html">MY PAGE</a>
-          <a class="profile-btn" href="login.html" aria-label="로그인">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-            </svg>
-          </a>
+        <nav class="gnb gnb--compact">
+          <a href="index.html" class="gnb__link">HOME</a>
+          <a href="friend.html" class="gnb__link">FRIEND</a>
+          <a href="group.html" class="gnb__link">GROUP</a>
+          <a href="calendar.html" class="gnb__link">CALENDAR</a>
+          <a href="trade.html" class="gnb__link is-active">TRADE</a>
+          <!-- 해인 작업 부분, 다크 모드 켜기/끄기, 로그인/로그아웃 -->
+          <a href="mypage.html" class="gnb__link" id="nav-mypage">MY PAGE</a>
+          <a href="login.html" class="account-link" id="nav-login" value="trade.html">LOGIN</a>
+          <!-- --------------------- -->
+          <button type="button" class="theme-btn" id="theme-toggle" title="다크 모드">⏾</button>
         </nav>
       </header>
 
@@ -41,7 +39,7 @@
             <h1>눈송이 나눔 장터</h1>
             <p class="page-description">필요한 물건을 교내에서 무료로 나눠요.</p>
           </div>
-          <a class="btn" href="#trade-form">나눔 글 쓰기</a>
+          <a class="btn btn--sm btn--primary btn--inline" href="#trade-form" id="trade-write-btn">나눔 글 쓰기</a>
         </header>
 
         <p id="trade-message" role="status"></p>
@@ -71,12 +69,13 @@
         </form>
       </main>
       <footer class="site-footer site-footer--compact">
-        <p>© 2026 SM TOWN. 모든 권리 보유.</p>
-        <p>SM TOWN 팀 | 대학 팀 프로젝트</p>
+        <p>© 2026 SM TOWN</p>
+        <p><a href="about.html">SM Town 소개</a> | <a href="notice.html">공지사항과 FAQ</a></p>
       </footer>
     </div>
 
     <script src="trade.js"></script>
+    <script src="js/auth.js"></script>
   </body>
 </html>
 <!-- --------------------- -->
