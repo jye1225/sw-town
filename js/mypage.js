@@ -101,9 +101,9 @@ function showMyGroups() {
 
     const body = createElement("div", "my-group__body");
     body.appendChild(createElement("strong", "my-group__name", groups[i].name));
-    body.appendChild(createElement("span", "my-group__meta", "장소 · " + groups[i].place));
+    body.appendChild(createElement("span", "my-group__meta", "장소: " + groups[i].place));
     body.appendChild(
-      createElement("span", "my-group__meta", "시간 · " + groups[i].date.replace("T", " ")),
+      createElement("span", "my-group__meta", "시간: " + groups[i].date.replace("T", " ")),
     );
 
     link.appendChild(image);

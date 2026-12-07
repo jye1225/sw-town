@@ -61,7 +61,7 @@ function showPlaces(category) {
           <span class="place-card__rank">${i + 1}</span>
           <div class="place-card__body">
             <h3 class="place-card__name">${place.name}</h3>
-            <p class="place-card__count">${place.category} · 만남 기록 ${place.total}개</p>
+            <p class="place-card__count">${place.category} | 만남 기록 ${place.total}개</p>
           </div>
         </a>
       </li>`;
@@ -226,7 +226,7 @@ fetch(
         <span class="weather__icon">${weather.icon}</span>
         <div class="weather__now">
           <p class="weather__temp">${Math.round(current.temperature_2m)}°</p>
-          <p class="weather__desc">${weather.text} · 체감 ${Math.round(current.apparent_temperature)}°</p>
+          <p class="weather__desc">${weather.text}(체감 ${Math.round(current.apparent_temperature)}°)</p>
         </div>
         <div class="weather__range">
           <p>최고 ${Math.round(data.daily.temperature_2m_max[0])}°</p>

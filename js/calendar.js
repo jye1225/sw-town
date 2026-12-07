@@ -205,7 +205,7 @@ function selectDate(dateNumber) {
   const records = getRecordsOfDate(dateNumber);
   const day = dateNumber % 100;
   const weekDay = makeDate(year, month, day).getDay();
-  let html = `<h3 class="record-detail__date">${month}월 ${day}일 (${weekNames[weekDay]}) · 기록 ${records.length}개</h3>`;
+  let html = `<h3 class="record-detail__date">${month}월 ${day}일 (${weekNames[weekDay]}) 기록 ${records.length}개</h3>`;
 
   for (const record of records) {
     html += `
@@ -214,7 +214,7 @@ function selectDate(dateNumber) {
         <div class="record__body">
           <h4 class="record__title">${record.title}</h4>
           <p class="record__meta">${getMetaText(record, dateNumber)}</p>
-          <p class="record__friend">함께한 친구 · ${record.friends.join(", ")}</p>
+          <p class="record__friend">함께한 친구: ${record.friends.join(", ")}</p>
           <p class="record__memo">${record.memo}</p>
           ${getRecordButtons(record)}
         </div>
@@ -244,9 +244,9 @@ function getMetaText(record, dateNumber) {
   if (record.time) {
     text += " " + record.time;
   }
-  text += " · ";
+  text += " | ";
   if (record.placeType) {
-    text += record.placeType + " · ";
+    text += record.placeType + " | ";
   }
   return text + record.place;
 }

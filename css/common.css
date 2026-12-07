@@ -406,14 +406,6 @@ summary:focus {
   margin-bottom: 28px;
 }
 
-.eyebrow {
-  margin-bottom: 8px;
-  color: var(--color-brand);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
 .page-intro h1 {
   font-size: 32px;
   line-height: 1.3;
@@ -786,9 +778,6 @@ summary:focus {
 }
 .member-main .page-intro {
   margin-bottom: 32px;
-}
-.member-main .page-description {
-  font-size: 18px;
 }
 .intro-actions,
 .form-actions {
