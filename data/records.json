@@ -125,7 +125,7 @@
     },
     {
       "id": "r12",
-      "date": "2026-11-06",
+      "date": "2026-12-01",
       "title": "책 이야기",
       "place": "학교 근처 북카페",
       "friends": [
@@ -136,32 +136,33 @@
     },
     {
       "id": "r13",
-      "date": "2026-11-13",
-      "title": "가을의 마지막 산책",
+      "date": "2026-12-02",
+      "title": "겨울 첫 산책",
       "place": "효창공원",
       "friends": [
         "달송이"
       ],
-      "memo": "단풍잎 대박",
+      "memo": "날씨 대박",
       "photo": "images/memory/meeting-photo-03.png"
     },
     {
       "id": "r14",
-      "date": "2026-11-20",
+      "date": "2026-12-07",
       "time": "18:30",
       "title": "시험 끝 기념 떡볶이",
       "placeType": "식당",
       "place": "숙대입구 분식집",
       "friends": [
         "꽃송이",
-        "별송이"
+        "별송이",
+        "달송이"
       ],
       "memo": "떡볶이는 언제나 옳다",
       "photo": "images/memory/meeting-photo-05.png"
     },
     {
       "id": "r15",
-      "date": "2026-11-24",
+      "date": "2026-12-05",
       "time": "13:00",
       "title": "공강 카페 수다",
       "placeType": "카페",
@@ -174,14 +175,15 @@
     },
     {
       "id": "r16",
-      "date": "2026-11-27",
-      "time": "19:00",
+      "date": "2026-12-07",
+      "time": "20:00",
       "title": "노래방 한 판",
       "placeType": "노래방",
       "place": "원효로 코인노래방",
       "friends": [
-        "달송이",
-        "봄송이"
+        "꽃송이",
+        "별송이",
+        "달송이"
       ],
       "memo": "달송이 탬버린 실력 대박ㅋㅋ",
       "photo": "images/memory/meeting-photo-04.png"
