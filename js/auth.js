@@ -67,7 +67,7 @@ function setupThemeButton() {
       themeButton.innerText = "☼";
       themeButton.setAttribute("title", "라이트 모드");
     } else {
-      themeButton.innerText = "⏾";
+      themeButton.innerText = "☾";
       themeButton.setAttribute("title", "다크 모드");
     }
   }
